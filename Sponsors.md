@@ -1,0 +1,32 @@
+These are the projects and foundations that made BFT-SMaRt a reality. Many thanks to each one of them!
+
+BFT-SMaRt is mostly funded by European commission through projects TClouds (mainly) and MASSIF.
+
+![TClouds](http://bft-smart.github.io/library/images/logotclouds.png)
+
+![MASSIF](http://bft-smart.github.io/library/images/logomassif.gif)
+
+It is also partially funded by FCT, the portuguese foundation for science and technology through the TRONE project.
+
+
+![FCT](http://bft-smart.github.io/library/images/logofct.gif)
+
+![TRONE](http://bft-smart.github.io/library/images/logotrone.jpg)
+
+The roots of BFT-SMaRt (JBP) was funded by CNPq, a brazilian scientific funding agency.
+
+![CNPQ](http://bft-smart.github.io/library/images/logocnpq.jpg)
+
+### Contributores
+
+These are the researcher's names whose work made what BFT-SMaRt is today.
+
+* Alysson Bessani (Manager and Developer)
+* João Sousa (Lead Developer)
+* André Nogueira (Developer and Maintainer)
+
+* Marcel Santos
+* Eduardo Alchieri
+* Miguel Henriques
+* Vinicius Cogo
+* Paulo Sousa
