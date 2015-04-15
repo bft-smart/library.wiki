@@ -11,7 +11,7 @@ The number or replicas must be the same as defined in the property `system.serve
 In this file there are several options to configure the replication protocol, number or replicas, timeouts and others. These parameters are described below:
 
 |Parameter|Description|Values|Default value|
-| ------------- |:---------------------------------:| -----------:| -----:|
+| ------------- |:----------------------------------------------------------------:| -----------:| -----:|
 | `system.communicatin.useSenderThread` | Specify if the communication system should use a thread to send data | true or false | true |
 | `system.servers.num` | Number of servers in the system | integer | 4 |
 | `system.servers.f` | Maximum number of faulty replicas supported | integer | 1 |
