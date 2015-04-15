@@ -2,7 +2,7 @@ In this page we list and answer common questions that new users asks when runnin
 
 **1. I have download BFT-SMaRt from the project's page. What's next? How can I use it? Is there an example?**
 
-BFT-SMaRt code comes with several demonstration examples. [http://code.google.com/p/bft-smart/wiki/Demos This page] has a description of some of these demos and how to run them.
+BFT-SMaRt code comes with several demonstration examples. [This page](https://github.com/bft-smart/library/wiki/BFT-SMaRt-Demos) has a description of some of these demos and how to run them.
 
 **2. How can I extend BFT-SMaRt to replicate the business logic for my application?**
 
@@ -28,7 +28,7 @@ The state transfer protocol has several steps and takes some time until a replic
 
 **6. I found a bug in BFT-SMaRt. Is there a way to open a ticket or submit a patch proposal?**
 
-You can post your findings in our [mailto:bft-smart@googlegroups.com forum]. We will reply as soon as possible.
+You can post your findings in our [forum](mailto:bft-smart@googlegroups.com). We will reply as soon as possible.
 
 **7. Should I start all replicas before accepting client's requests?**
 
