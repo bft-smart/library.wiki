@@ -11,7 +11,6 @@ To do so, first, extract the archive downloaded. After that, copy the following 
 
 - bin/BFT-SMaRt.jar
 - config/
-- runscripts/
 - lib/
 
 After copying the files to the servers, the first step is to get the ip addresses from each server and define a port for each one to receive the messages from other servers. After that, edit the file hosts.config in each replica to set the ip address and port for each server. The information must be the same in all replicas.
@@ -24,7 +23,7 @@ Let's use as example this configuration:
 
 For each line, the first parameter is the replica id, that is the parameter used when starting a replica. We will get to that later. The second parameter is the ip address and the third is the port. This information should be the same in all servers.
 
-By now you should be able to start replicas and run demo examples that come together with the BFT-SMaRt distribution. Instructions to run the demos deployed with BFT-SMaRt, please see the [https://github.com/bft-smart/library/wiki/BFT-SMaRt-Demos](Demos page).
+By now you should be able to start replicas and run demo examples that come together with the BFT-SMaRt distribution. Instructions to run the demos deployed with BFT-SMaRt, please see the [Demos page](https://github.com/bft-smart/library/wiki/BFT-SMaRt-Demos).
 
 Next, we describe how to extend BFT-SMaRt to build your own application.
 
