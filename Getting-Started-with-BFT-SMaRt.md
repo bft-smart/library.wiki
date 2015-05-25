@@ -449,5 +449,5 @@ After that the text interface will be displayed and it will be possible to test 
 
 #### Code
 
-The code written for this example can be found [http://bft-smart.googlecode.com/svn/example/foo.zip here].
+The code written for this example can be found [here](http://bft-smart.github.io/library/foo.zip).
 
