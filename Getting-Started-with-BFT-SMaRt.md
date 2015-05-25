@@ -47,6 +47,7 @@ First, lets start by creating the client implementation of the Map interface:
 
     // Classes that need to be declared to implement this
     // replicated Map
+    import foo.gettingstarted.RequestType;
     import java.io.ByteArrayInputStream;
     import java.io.ByteArrayOutputStream;
     import java.io.DataInputStream;
@@ -71,11 +72,13 @@ The client `HashMap` we are creating will interact with BFT-SMaRt through the cl
 
 To make the code clear we will create a class to indicate the request type.
 
-    public class RequestType {
-        static final int PUT = 1;
-        static final int GET = 2;
-        static final int REMOVE = 3;
-        static final int SIZE = 4;
+     package foo.gettingstarted;
+     
+     public class RequestType {
+         public static final int PUT = 1;
+         public static final int GET = 2;
+         public static final int REMOVE = 3;
+         public static final int SIZE = 4;
     }
 
 After that, we will implement the `put` method.
