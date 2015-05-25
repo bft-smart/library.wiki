@@ -39,6 +39,8 @@ First, lets start by creating the client implementation of the Map interface:
     import java.util.Map;
     import java.util.Set;
     
+    import bftsmart.tom.ServiceProxy;  
+    
     public class HashMapClient implements Map<String, String> {
     ...
 
