@@ -2,7 +2,7 @@ BFT-SMaRt provides a middleware to replicate request from multiple clients to mu
 
 ### Download
 
-First, download the latest stable version of BFT-SMaRt from this [https://drive.google.com/folderview?id=0B6fb-GjKp57SbHd3ZnZPeGpiVEU&usp=sharing link] or from the [http://code.google.com/p/bft-smart/source/checkout repository].
+First, download the latest stable version of BFT-SMaRt from [our site](http://bft-smart.github.io/library/) or from the [repository](https://github.com/bft-smart/library).
 
 ### Installation
 
