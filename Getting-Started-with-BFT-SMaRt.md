@@ -240,38 +240,39 @@ After setting the `ReplicaContext` object, we will create the methods to process
 
 Our implementation of `appExecuteOrdered` will parse the command received to identify the operation. After that it will read the appropriate commands, perform the operations in the map and return the results to the protocol, that will forward it to the client.
 
-	@Override
-	public byte[] appExecuteOrdered(byte[] command, MessageContext msgCtx) {
-        ByteArrayInputStream in = new ByteArrayInputStream(command);
-        DataInputStream dis = new DataInputStream(in);
-        int reqType;
-		try {
-			reqType = dis.readInt();
-	        if(reqType == RequestType.PUT) {
-	        	String key = dis.readUTF();
-	        	String value = dis.readUTF();
-	        	String oldValue = table.put(key, value);
-	        	byte[] resultBytes = null;
-	        	if(oldValue != null)
-	        		resultBytes = oldValue.getBytes();
-	        	return resultBytes;
-	        } else if(reqType == RequestType.REMOVE) {
-	        	String key = dis.readUTF();
-	        	String removedValue = table.remove(key);
-	        	byte[] resultBytes = null;
-	        	if(removedValue != null)
-	        		resultBytes = removedValue.getBytes();
-	        	return resultBytes;
-	        } else {
-	        	System.out.println("Unknown request type: " + reqType);
-	        	return null;
-	        }
-		} catch (IOException e) {
-			System.out.println("Exception reading data in the replica: " + e.getMessage());
-			e.printStackTrace();
-			return null;
-		}
-	}
+        public byte[] executeOrdered(byte[] command, MessageContext msgCtx) {
+            ByteArrayInputStream in = new ByteArrayInputStream(command);
+            DataInputStream dis = new DataInputStream(in);
+            int reqType;
+            try {
+                reqType = dis.readInt();
+                if (reqType == RequestType.PUT) {
+                    String key = dis.readUTF();
+                    String value = dis.readUTF();
+                    String oldValue = table.put(key, value);
+                    byte[] resultBytes = null;
+                    if (oldValue != null) {
+                        resultBytes = oldValue.getBytes();
+                    }
+                    return resultBytes;
+                } else if (reqType == RequestType.REMOVE) {
+                    String key = dis.readUTF();
+                    String removedValue = table.remove(key);
+                    byte[] resultBytes = null;
+                    if (removedValue != null) {
+                        resultBytes = removedValue.getBytes();
+                    }
+                    return resultBytes;
+                } else {
+                    System.out.println("Unknown request type: " + reqType);
+                    return null;
+                }
+            } catch (IOException e) {
+                System.out.println("Exception reading data in the replica: " + e.getMessage());
+                e.printStackTrace();
+                return null;
+            }
+        }
 
 After writing the method to perform the ordered operations we will write the method to process the unordered operations, in our case, `get(String key)` and `size()`.
 
