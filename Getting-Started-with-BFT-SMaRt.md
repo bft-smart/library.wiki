@@ -57,7 +57,7 @@ First, lets start by creating the client implementation of the Map interface:
     import java.util.Map;
     import java.util.Set;
 
-    public class HashMapClient implements Map<String, String> {
+    public class MapClient implements Map<String, String> {
     ...
 
 The interface `java.util.Map` defines several methods to be implemented. The objective  of this example is to show how to extend BFT-SMaRt to do your own application, so, we will only implement the methods `put(String, String)`, `get(Object)`, `remove(Object)` and `size()`.
@@ -66,7 +66,7 @@ The client `HashMap` we are creating will interact with BFT-SMaRt through the cl
 
     ServiceProxy clientProxy = null;
     
-    public HashMapClient(int clientId) {
+    public MapClient(int clientId) {
     	clientProxy = new ServiceProxy(clientId);
     }
 
@@ -180,21 +180,44 @@ In the example we show here, we extend the class `DefaultSingleRecoverable` that
 
 ### Request processing
 
-    public class HashMapServer extends DefaultSingleRecoverable {
+package foo.gettingstarted.server;
+
+    // These are the classes which receive requests from clients
+    import bftsmart.tom.MessageContext;
+    import bftsmart.tom.ServiceReplica;
+    import bftsmart.tom.server.defaultservices.DefaultRecoverable;
+    import foo.gettingstarted.RequestType;
     
-    	ServiceReplica replica = null;
-    	private ReplicaContext replicaContext;
-    	Map<String, String> table;
+    // Classes that need to be declared to implement this
+    // replicated Map
+    import java.io.ByteArrayInputStream;
+    import java.io.ByteArrayOutputStream;
+    import java.io.DataInputStream;
+    import java.io.DataOutputStream;
+    import java.io.IOException;
+    import java.io.ObjectInput;
+    import java.io.ObjectInputStream;
+    import java.io.ObjectOutputStream;
+    import java.util.TreeMap;
+    import java.util.Map;
     
-    	public HashMapServer(int id) {
-    		replica = new ServiceReplica(id, this, this);
-    		table = new HashMap<String, String>();
-    	}
+    public class TreeMapServer extends DefaultRecoverable {
     
-    	@Override
-    	public void setReplicaContext(ReplicaContext replicaContext) {
-    		this.replicaContext = replicaContext;
-    	}
+        Map<String, String> table;
+    
+        public TreeMapServer(int id) {
+            table = new TreeMap<String, String>();
+            new ServiceReplica(id, this, this);
+        }
+    
+        public static void main(String[] args) {
+            if (args.length < 1) {
+                System.out.println("Usage: HashMapServer <server id>");
+                System.exit(0);
+            }
+    
+            new TreeMapServer(Integer.parseInt(args[0]));
+        }
 
 The first point to note here is that a `ServiceReplica` object is instantiated. This object will communicate with BFT-SMaRt to get requests and return replies.
 
