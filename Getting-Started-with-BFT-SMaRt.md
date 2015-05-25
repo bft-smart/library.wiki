@@ -227,6 +227,17 @@ The `Map<String, String> table` is the actual object in which the data will be s
 
 After setting the `ReplicaContext` object, we will create the methods to processes the ordered and unordered request. Lets start by implementing `appExecuteOrdered` to process the ordered requests, to put in or remove values from the map. The original method, defined by the interface `bftsmart.tom.server.SingleExecutable` is called `executeOrdered(byte[] command, MessageContext msgCtx)`. This method in implemented in `DefaultSingleRecoverable` to perform basic actions to manage the state of the application. `DefaultSingleRecoverable` defines the method `appExecuteOrdered(byte[] command, MessageContext msgCtx)` for the application to implement the business logic.
 
+        @Override
+        public byte[][] appExecuteBatch(byte[][] command, MessageContext[] mcs) {
+    
+            byte[][] replies = new byte[command.length][];
+            for (int i = 0; i < command.length; i++) {
+                replies[i] = executeOrdered(command[i], null);
+            }
+    
+            return replies;
+        }
+
 Our implementation of `appExecuteOrdered` will parse the command received to identify the operation. After that it will read the appropriate commands, perform the operations in the map and return the results to the protocol, that will forward it to the client.
 
 	@Override
