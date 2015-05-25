@@ -276,34 +276,40 @@ Our implementation of `appExecuteOrdered` will parse the command received to ide
 
 After writing the method to perform the ordered operations we will write the method to process the unordered operations, in our case, `get(String key)` and `size()`.
 
-	@Override
-	public byte[] executeUnordered(byte[] command, MessageContext msgCtx) {
-		ByteArrayInputStream in = new ByteArrayInputStream(command);
-		DataInputStream dis = new DataInputStream(in);
-		int reqType;
-		try {
-			reqType = dis.readInt();
-			if(reqType == RequestType.GET) {
-				String key = dis.readUTF();
-				String readValue = table.get(key);
-				byte[] resultBytes = null;
-				if(readValue != null)
-					resultBytes = readValue.getBytes();
-				return resultBytes;
-			} else if(reqType == RequestType.SIZE) {
-				int size = table.size();
-				byte[] sizeInBytes = toBytes(size);
-				return sizeInBytes;
-			} else {
-				System.out.println("Unknown request type: " + reqType);
-				return null;
-			}
-		} catch (IOException e) {
-			System.out.println("Exception reading data in the replica: " + e.getMessage());
-			e.printStackTrace();
-			return null;
-		}
-	}
+        @Override
+        public byte[] executeUnordered(byte[] command, MessageContext msgCtx) {
+            ByteArrayInputStream in = new ByteArrayInputStream(command);
+            DataInputStream dis = new DataInputStream(in);
+            int reqType;
+            try {
+                reqType = dis.readInt();
+                if (reqType == RequestType.GET) {
+                    String key = dis.readUTF();
+                    String readValue = table.get(key);
+                    byte[] resultBytes = null;
+                    if (readValue != null) {
+                        resultBytes = readValue.getBytes();
+                    }
+                    return resultBytes;
+                } else if (reqType == RequestType.SIZE) {
+                    int size = table.size();
+    
+                    ByteArrayOutputStream out = new ByteArrayOutputStream();
+                    DataOutputStream dos = new DataOutputStream(out);
+                    dos.writeInt(size);
+                    byte[] sizeInBytes = out.toByteArray();
+    
+                    return sizeInBytes;
+                } else {
+                    System.out.println("Unknown request type: " + reqType);
+                    return null;
+                }
+            } catch (IOException e) {
+                System.out.println("Exception reading data in the replica: " + e.getMessage());
+                e.printStackTrace();
+                return null;
+            }
+        }
 
 ### State management
 
