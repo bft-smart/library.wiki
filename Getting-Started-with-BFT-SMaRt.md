@@ -35,12 +35,20 @@ First, lets start by creating the client implementation of the Map interface:
 
     package foo.gettingstarted.client;
     
+    // This is the class which sends requests to replicas
+    import bftsmart.tom.ServiceProxy;
+
+    // Classes that need to be declared to implement this
+    // replicated Map
+    import java.io.ByteArrayInputStream;
+    import java.io.ByteArrayOutputStream;
+    import java.io.DataInputStream;
+    import java.io.DataOutputStream;
+    import java.io.IOException;
     import java.util.Collection;
     import java.util.Map;
     import java.util.Set;
-    
-    import bftsmart.tom.ServiceProxy;  
-    
+
     public class HashMapClient implements Map<String, String> {
     ...
 
