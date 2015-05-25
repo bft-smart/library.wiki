@@ -180,7 +180,7 @@ In the example we show here, we extend the class `DefaultSingleRecoverable` that
 
 ### Request processing
 
-package foo.gettingstarted.server;
+    package foo.gettingstarted.server;
 
     // These are the classes which receive requests from clients
     import bftsmart.tom.MessageContext;
