@@ -23,6 +23,13 @@ Let's use as example this configuration:
 
 For each line, the first parameter is the replica id, that is the parameter used when starting a replica. We will get to that later. The second parameter is the ip address and the third is the port. This information should be the same in all servers.
 
+If you wish to install BFT-SMaRt replicas locally, do not forget to assign different ports to each replica, like this:
+
+    0 127.0.0.1 10001
+    1 127.0.0.1 11001
+    2 127.0.0.1 12001
+    3 127.0.0.1 13001
+
 By now you should be able to start replicas and run demo examples that come together with the BFT-SMaRt distribution. Instructions to run the demos deployed with BFT-SMaRt, please see the [Demos page](https://github.com/bft-smart/library/wiki/BFT-SMaRt-Demos).
 
 Next, we describe how to extend BFT-SMaRt to build your own application.
@@ -152,6 +159,10 @@ The `size` method is almost the same as `get`, with the difference that it will 
 			return -1;
 		}
 	}
+
+Given that in this example we do not aim to support all methods provided by the Map interface, you will need to implement the remaining methods using the following code:
+
+    throw new UnsupportedOperationException("Not supported yet.");
 
 ### Server code
 
