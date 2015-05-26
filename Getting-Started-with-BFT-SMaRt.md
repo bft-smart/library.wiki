@@ -6,35 +6,32 @@ First, download the latest stable version of BFT-SMaRt from [our site](http://bf
 
 ### Installation
 
-The BFT-SMaRt code has to be installed in each replica and client that will use it.
-To do so, first, extract the archive downloaded. After that, copy the following files and folders to each of the servers and clients:
+BFT-SMaRt's code must be installed in each replica and client that will use it.
+To do so, first, extract the downloaded archive. After that, copy the following files and folders to each of the replicas and clients:
 
 - bin/BFT-SMaRt.jar
 - config/
 - lib/
 
-After copying the files to the servers, the first step is to get the ip addresses from each server and define a port for each one to receive the messages from other servers. After that, edit the file hosts.config in each replica to set the ip address and port for each server. The information must be the same in all replicas.
-Let's use as example this configuration:
+After copying the files to the replicas, the first step is to get the IP addresses from each replica and define a port for each one to receive the messages from other replicas. After that, edit the file config/hosts.config in each replica to set the IP address and port for each one. The information must be the same across all replicas. Let's use as example this configuration:
 
     0 127.0.0.1 10001
     1 127.0.0.2 10001
     2 127.0.0.3 10001
     3 127.0.0.4 10001
 
-For each line, the first parameter is the replica id, that is the parameter used when starting a replica. We will get to that later. The second parameter is the ip address and the third is the port. This information should be the same in all servers.
+For each line, the first parameter is the replica ID. The second parameter is the IP address and the third is the port. This information must be the same across all replicas.
 
-If you wish to install BFT-SMaRt replicas locally, do not forget to assign different ports to each replica, like this:
+If you wish to install all BFT-SMaRt replicas in the same host, do not forget to assign different ports to each replica, like this:
 
     0 127.0.0.1 10001
     1 127.0.0.1 11001
     2 127.0.0.1 12001
     3 127.0.0.1 13001
 
-By now you should be able to start replicas and run demo examples that come together with the BFT-SMaRt distribution. Instructions to run the demos deployed with BFT-SMaRt, please see the [Demos page](https://github.com/bft-smart/library/wiki/BFT-SMaRt-Demos).
+By now you should be able to start replicas and run demo examples included in BFT-SMaRt binary. Instructions to run these demos can be found at our [Demos page](https://github.com/bft-smart/library/wiki/BFT-SMaRt-Demos).
 
-Next, we describe how to extend BFT-SMaRt to build your own application.
-
-We will use as an example a implementation of the `java.util.Map` interface. In this example, multiple clients will be able to perform operations in a HashMap and the data will be replicated in several replicas.
+Below, we describe how to use BFT-SMaRt to build your own application. We will take as an example a implementation of the `java.util.Map` interface. In this example, multiple clients will be able to perform operations in a TreeMap, whose data will be replicated among several replicas.
 
 ### Client code
 
