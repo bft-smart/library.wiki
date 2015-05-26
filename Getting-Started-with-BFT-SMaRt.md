@@ -269,7 +269,7 @@ The implementation of `executeOrdered` parses the request to identify it's opera
             }
         }
 
-After writing the method to perform the ordered operations we will write the method to process the unordered operations, in our case, `get(String key)` and `size()`.
+To process unordered requests, it is necessary to implement the abstract method `executeUnordered`. As explained earlier, these unordered operations are `get` and `size`.
 
         @Override
         public byte[] executeUnordered(byte[] command, MessageContext msgCtx) {
@@ -308,9 +308,9 @@ After writing the method to perform the ordered operations we will write the met
 
 ### State management
 
-The management of the application state is important to guarantee availability and durability of the application state despite of failures. During the normal processing of requests, replicas take log of the requests processed and from a pre-defined time take a snapshot of the application state to bound the size of the log. `DefaultSingleRecoverable` provides basic implementation for the Recoverable methods and left for the application developer the task of define a format and a method for how the state is saved and read again.
+The management of the application state is important to guarantee availability and durability despite failures. `DefaultRecoverable` provides developers with a basic state management strategy, by periodically taking a snapshot of the application state. It also sends the application state to recovered replicas that request it. It is the onus of the developer to define how the state is encoded (when taking a periodic snapshot) and decoded (when installing a snapshot on the recovered replica).
 
-We implemented `getSnapshot()` and `installSnapshot(byte[])` to respectively save and read back the state. These methods are useful to transfer the state to new replicas, replicas that are to late to process requests or replicas that was disconnected or shutdown and started again.
+The aforementioned encoding and decoding of the state must be implemented in the abstract methods `getSnapshot` and `installSnapshot` respectively. Whereas `getSnapshot` is invoked periodically, `installSnapshot` might be invoked when (1) replicas that are to late to process requests jump to a more up-to-date state, or (2) replicas that failed/crashed recover and re-start their execution.
 
 This implementation is very simple and only saves the state of the application in the memory to be transferred when needed. Other options of implementation could store the state and log in disk or other replicas.
 
