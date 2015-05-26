@@ -308,11 +308,11 @@ To process unordered requests, it is necessary to implement the abstract method 
 
 ### State management
 
-The management of the application state is important to guarantee availability and durability despite failures. `DefaultRecoverable` provides developers with a basic state management strategy, by periodically taking a snapshot of the application state. It also sends the application state to recovered replicas that request it. It is the onus of the developer to define how the state is encoded (when taking a periodic snapshot) and decoded (when installing a snapshot on the recovered replica).
+State management is needed to support recovery of replicas. `DefaultRecoverable` provides developers with a basic state management strategy, by periodically performing a checkpoint. This checkpoint is done by taking a snapshot of the application state and storing the following requests into a log. Furthermore, `DefaultRecoverable` also sends the snapshot and correspondent log to replicas that request the state.
 
-The aforementioned encoding and decoding of the state must be implemented in the abstract methods `getSnapshot` and `installSnapshot` respectively. Whereas `getSnapshot` is invoked periodically, `installSnapshot` might be invoked when (1) replicas that are to late to process requests jump to a more up-to-date state, or (2) replicas that failed/crashed recover and re-start their execution.
+It is the onus of the developer to define how the state is encoded (when taking a periodic snapshot) and decoded (when installing a snapshot on the recovered replica). This must be implemented, respectively, in the abstract methods `getSnapshot` and `installSnapshot`. Whereas `getSnapshot` is invoked periodically, `installSnapshot` might be invoked when (1) replicas that are to late to process requests jump to a more up-to-date state, or (2) replicas that were once failed/crashed re-start their execution from scratch.
 
-This implementation is very simple and only saves the state of the application in the memory to be transferred when needed. Other options of implementation could store the state and log in disk or other replicas.
+Below there are simple implementations of these methods, using a methodology similar to the one used to send and receive client requests. 
 
 	@Override
 	public void installSnapshot(byte[] state) {
@@ -349,12 +349,9 @@ This implementation is very simple and only saves the state of the application i
 		}
 	}
 
-The interface `bftsmart.statemanagement.Recoverable` define methods to manage the state of the application. The s
-
-
 ### Test
 
-To test what we have done so far, let's write a small console application to perform operations in the classes we created. This example is similar to the demo found in `bftsmart.demo.bftmap.BFTMapInteractiveClient`.
+To test this replicated Map implementation, you can use a small console application to perform operations in the classes we described. This example is similar to the demo found in `bftsmart.demo.bftmap.BFTMapInteractiveClient`.
 
     package foo.gettingstarted.client;
     
@@ -414,35 +411,31 @@ To test what we have done so far, let's write a small console application to per
 
 ### Running the test
 
-To run BFT-SMaRt and the test we just created it is necessary to copy and reference all the libraries and classes to the java classpath. To demonstrate how to do this, lets assume the creation of a directory called tmp/ as the root of our test.
+To execute this test it is necessary to reference all the libraries and binaries to the java classpath.
 
-It is necessary to have in this directory the BFT-SMaRt configuration files, the libraries and the custom application code we developed.
+Lets assume ./foo to be the directory were the test is executed. It is necessary to have in this directory the BFT-SMaRt binary (which we assume it is placed in ./foo/bin/BFT-SMaRt.jar), configuration files (./foo/config), the libraries (./foo/lib) and the custom application code we developed (which we assume it is already compiled into a jar file and placed in ./foo/dist/foo.jar).
 
-First, lets create a /temp/lib/ directory and copy all libraries from the BFT-SMaRt/lib/ to there. After that, we will create a /tmp/config/ directory and copy system.config and hosts.config from BFT-SMaRt to there.
+The ./foo/lib/ directory must contain all libraries from BFT-SMaRt' zip file. The same must be ensured for ./foo/config/, that must contain the configuration files included in the zip file, as well as the modifications to hosts.config that we described in the beginning of this tutorial.
 
-If you are running the test in multiple machines, please remember to do this process in all replicas and also to set hosts.config up to reflect the correct IPs for the replicas.
+If you are running the test in multiple hosts, please remember to do this process in all replicas and also to set hosts.config up to reflect the correct IPs for the replicas.
 
-Finally, we will copy the classes created for the test. Lets assume we created a library called foo.jar.
-
-Now, assume you are in the root of the test directory, in this case tmp/.
-
-The command to start the replicas will be:
+Assuming that the current directory is ./foo/, the command to start the replicas is:
 
 <code language="sh">
-$ java -cp bin/BFT-SMaRt.jar:lib/*:dist/foo.jar foo.gettingstarted.server.TreeMapServer 0
+$ java -cp bin/BFT-SMaRt.jar:lib/*:dist/foo.jar foo.gettingstarted.server.TreeMapServer <replica id>
 </code>
 
-It is necessary to instantiate 3f+1 or more replicas to perform this test. Assuming that the protocol will tolerate one faulty replica, it is necessary to start four replicas, so, repeat the process above replace the parameter from 0 to 3.
+It is necessary to instantiate 3f+1 or more replicas to perform this test. The parameter 'f' represents the number of faults we wish to tolerate. TAssuming that the protocol will tolerate one faulty replica, it is necessary to launch four replicas, so you need to repeat the command above with replicas ID from 0 to 3. Replicas must be launched in that order.
 
-To run the console client we created, the command line code will be:
+To run the console client, the command line is:
 
 <code language="sh">
 $ java -cp bin/BFT-SMaRt.jar:lib/*:dist/foo.jar foo.gettingstarted.client.ConsoleClient 1001
 </code>
 
-After that the text interface will be displayed and it will be possible to test hash map operations defined.
+After that the text interface will be displayed and it will be possible to test the implemented TreeMap operations.
 
 #### Code
 
-The code written for this example can be found [here](http://bft-smart.github.io/library/foo.zip).
+The complete source code for this example can be found [here](http://bft-smart.github.io/library/foo.zip).
 
