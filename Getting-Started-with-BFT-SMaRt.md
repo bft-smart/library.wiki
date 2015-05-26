@@ -164,14 +164,14 @@ Given that in this example we do not aim to support all methods provided by the 
 
 ### Server code
 
-To perform the application business on the server, a class must be created to receive the requests from the client and interact with BFT-SMaRt.
+To implement the application on replicas, an object must be instantiated to deliver client requests to that application.
 
-BFT-SMaRt requires the server to implement an `Executable` and a 
-`Recoverable` interface. The `Executable` interface define methods to process ordered and unordered requests. The application on the server must implement it's business logic inside these methods.
+BFT-SMaRt requires the replicas to implement the `Executable` and 
+`Recoverable` interfaces. The `Executable` interface defines methods to process ordered and unordered requests. The application must implement it's business logic within these methods.
 
-The `Recoverable` interface defines methods to manage the state of the application in the presence of faults. It is useful to store the state of the application during it's execution and read the state back in the case of a replica need to receive the state from other replicas due to an outage or to a new replica being added to the system.
+The `Recoverable` interface defines methods to manage the application's state. It is used to store the state during system execution and fetch it back if a replica fails or is added into the system on-the-fly.
 
-In the example we show here, we extend the class `DefaultSingleRecoverable` that will provide basic code to manage the state of the application, so the developer don't have to code it from the scratch. Its use is not required though. Another option is the `DefaultBatchRecoverable` that will do the same as the single recoverable but will extend `BatchExecutable` that receives batches of requests from BFT-SMaRt instead of a single request per time.
+In our example, we extend the class `DefaultRecoverable`, which provides a basic state management strategy. It extends the `BatchExecutable` interface, that receives entire batches of requests from BFT-SMaRt.
 
 ### Request processing
 
@@ -214,13 +214,9 @@ In the example we show here, we extend the class `DefaultSingleRecoverable` that
             new TreeMapServer(Integer.parseInt(args[0]));
         }
 
-The first point to note here is that a `ServiceReplica` object is instantiated. This object will communicate with BFT-SMaRt to get requests and return replies.
+The `Map<String, String> table` is the actual object in which the data will be stored in the server. The `ServiceReplica` object is responsible for delivering requests and return replies. We also need to implement the `main` method, since TreeMapServer object is also responsible for launching the processes associated with the application and the BFT-SMaRt replication protocol.
 
-The `ReplicaContext` object is used by the application to retrieve information about the BFT-SMaRt protocol like the current view, communication system and others.
-
-The `Map<String, String> table` is the actual object in which the data will be stored in the server.
-
-After setting the `ReplicaContext` object, we will create the methods to processes the ordered and unordered request. Lets start by implementing `appExecuteOrdered` to process the ordered requests, to put in or remove values from the map. The original method, defined by the interface `bftsmart.tom.server.SingleExecutable` is called `executeOrdered(byte[] command, MessageContext msgCtx)`. This method in implemented in `DefaultSingleRecoverable` to perform basic actions to manage the state of the application. `DefaultSingleRecoverable` defines the method `appExecuteOrdered(byte[] command, MessageContext msgCtx)` for the application to implement the business logic.
+Because `DefaultRecoverable` delivers a batch of commands, we need to implement the method `appExecuteBatch`, that delivers an array of commands that need to be execute in a deterministic order and also produce deterministic replies. We can enforce a deterministic order of processing as follows:
 
         @Override
         public byte[][] appExecuteBatch(byte[][] command, MessageContext[] mcs) {
@@ -232,6 +228,8 @@ After setting the `ReplicaContext` object, we will create the methods to process
     
             return replies;
         }
+
+After instantiating, we create the methods to processes the ordered and unordered request. Lets start by implementing `appExecuteOrdered` to process the ordered requests, to put in or remove values from the map. The original method, defined by the interface `bftsmart.tom.server.SingleExecutable` is called `executeOrdered(byte[] command, MessageContext msgCtx)`. This method in implemented in `DefaultSingleRecoverable` to perform basic actions to manage the state of the application. `DefaultSingleRecoverable` defines the method `appExecuteOrdered(byte[] command, MessageContext msgCtx)` for the application to implement the business logic.
 
 Our implementation of `appExecuteOrdered` will parse the command received to identify the operation. After that it will read the appropriate commands, perform the operations in the map and return the results to the protocol, that will forward it to the client.
 
