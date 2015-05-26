@@ -31,11 +31,11 @@ If you wish to install all BFT-SMaRt replicas in the same host, do not forget to
 
 By now you should be able to start replicas and run demo examples included in BFT-SMaRt binary. Instructions to run these demos can be found at our [Demos page](https://github.com/bft-smart/library/wiki/BFT-SMaRt-Demos).
 
-Below, we describe how to use BFT-SMaRt to build your own application. We will take as an example a implementation of the `java.util.Map` interface. In this example, multiple clients will be able to perform operations in a TreeMap, whose data will be replicated among several replicas.
+Below, we describe how to use BFT-SMaRt to build your own application. We will take as an example a implementation of the `java.util.Map` interface. In this example, multiple clients will be able to perform operations in a `TreeMap`, whose data will be replicated among several replicas.
 
 ### Client code
 
-First, lets start by creating the client implementation of the Map interface:
+Lets start by creating the client implementation of the Map interface:
 
     package foo.gettingstarted.client;
     
@@ -59,7 +59,7 @@ First, lets start by creating the client implementation of the Map interface:
 
 The interface `java.util.Map` defines several methods to be implemented. The objective  of this example is to show how to extend BFT-SMaRt to do your own application, so, we will only implement the methods `put(String, String)`, `get(Object)`, `remove(Object)` and `size()`.
 
-The client `HashMap` we are creating will interact with BFT-SMaRt through the class `bftsmart.tom.ServiceProxy`, so we will declare a `ServiceProxy` object to be used by the client. We will also create a constructor for the client passing the client id as a parameter, so the requests performed by this client will be identified with this id.
+The `TreeMap` we are creating will be implemented as a BFT-SMARt client that interact with replicas through the class `bftsmart.tom.ServiceProxy`, which can interact with the replicas in a transparent way. We will also create a constructor to pass the client ID as a parameter, so the requests performed by this client will be uniquely identified.
 
     ServiceProxy clientProxy = null;
     
@@ -67,7 +67,7 @@ The client `HashMap` we are creating will interact with BFT-SMaRt through the cl
     	clientProxy = new ServiceProxy(clientId);
     }
 
-To make the code clear we will create a class to indicate the request type.
+To make the code clearer we will create a class to indicate the request type.
 
      package foo.gettingstarted;
      
@@ -78,11 +78,9 @@ To make the code clear we will create a class to indicate the request type.
          public static final int SIZE = 4;
     }
 
-After that, we will implement the `put` method.
+We will now implement the `put` method. We use `ByteArrayOutputStream` and `DataOutputStream` to encode client's key/value pairs into a byte array, since the `ServiceProxy.invokeOrdered` method takes a byte array as parameter. We are using the `invokeOrdered` method because `put` is a write operation, hence it is necessary to guarantee that all replicas see the same sequence of operations.
 
-We are using `ByteArrayOutputStream` and `DataOutputStream` to convert the data we have to send to byte arrays as the `ServiceProxy.invokeOrdered` method takes a byte array as parameter. Also, we are calling the invoke ordered method because put is a write call, so it has to be synchronized across all clients to guaranty that all replicas will write the same sequence of values and all clients will see the same table.
-
-	@Override
+        @Override
 	public String put(String key, String value) {
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		DataOutputStream dos = new DataOutputStream(out);
@@ -102,7 +100,7 @@ We are using `ByteArrayOutputStream` and `DataOutputStream` to convert the data 
 		}
 	}
 
-The `get` method is close to the `put` method. The difference is that in this method we will call the method `ServiceProxy.invokeUnordered` to read the data. The `invokeUnordered` method will not call the consensus protocol of BFT-SMaRt to order the requests received from the clients because it is a read request that will not change the state of the application.
+The `get` method is similar to the `put` method. The difference is that `get` invokes the`ServiceProxy.invokeUnordered` method to read values. The `invokeUnordered` method will not trigger the BFT-SMaRt's protocol to order the requests since it is a read-only operation, which does not change the state of the application.
 
 	@Override
 	public String get(Object key) {
@@ -120,7 +118,7 @@ The `get` method is close to the `put` method. The difference is that in this me
 		}
 	}
 
-The `remove` method will look like the `put` method as remove a value is also a write operation.
+The `remove` method will look similar to the `put` method, since removing a key is also a write operation.
 
 	@Override
 	public String remove(Object key) {
@@ -141,7 +139,7 @@ The `remove` method will look like the `put` method as remove a value is also a 
 		}
 	}
 
-The `size` method is almost the same as `get`, with the difference that it will not pass a parameter to be read. It will only indicate the operation and will invoke it unordered.
+The `size` method is almost the same as `get`, with the difference that it does not pass any parameter.
 
 	@Override
 	public int size() {
@@ -160,7 +158,7 @@ The `size` method is almost the same as `get`, with the difference that it will 
 		}
 	}
 
-Given that in this example we do not aim to support all methods provided by the Map interface, you will need to implement the remaining methods using the following code:
+Given that in this example we do not aim to support all methods provided by the Map interface, we need to implement the remaining methods using the following code:
 
     throw new UnsupportedOperationException("Not supported yet.");
 
