@@ -216,7 +216,7 @@ In our example, we extend the class `DefaultRecoverable`, which provides a basic
 
 The `Map<String, String> table` is the actual object in which the data will be stored in the server. The `ServiceReplica` object is responsible for delivering requests and return replies. We also need to implement the `main` method, since TreeMapServer is also responsible for launching the processes associated with the application and the BFT-SMaRt replication protocol.
 
-Because `DefaultRecoverable` delivers a batch of commands, we need to implement the method `appExecuteBatch`, that delivers an array of commands that need to be execute in a deterministic order and also produce deterministic replies. We can enforce a deterministic order of processing as follows:
+Because `DefaultRecoverable` delivers a batch of commands, we need to implement the abstract method `appExecuteBatch`, that delivers an array of commands that need to be execute in a deterministic order and also produce deterministic replies. We can enforce a deterministic order of processing as follows:
 
         @Override
         public byte[][] appExecuteBatch(byte[][] command, MessageContext[] mcs) {
