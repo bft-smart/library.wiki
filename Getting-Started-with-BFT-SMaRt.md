@@ -162,7 +162,7 @@ Given that in this example we do not aim to support all methods provided by the 
 
     throw new UnsupportedOperationException("Not supported yet.");
 
-### Server code
+### Replica code
 
 To implement the application on replicas, an object must be instantiated to deliver client requests to that application.
 
@@ -214,7 +214,7 @@ In our example, we extend the class `DefaultRecoverable`, which provides a basic
             new TreeMapServer(Integer.parseInt(args[0]));
         }
 
-The `Map<String, String> table` is the actual object in which the data will be stored in the server. The `ServiceReplica` object is responsible for delivering requests and return replies. We also need to implement the `main` method, since TreeMapServer object is also responsible for launching the processes associated with the application and the BFT-SMaRt replication protocol.
+The `Map<String, String> table` is the actual object in which the data will be stored in the server. The `ServiceReplica` object is responsible for delivering requests and return replies. We also need to implement the `main` method, since TreeMapServer is also responsible for launching the processes associated with the application and the BFT-SMaRt replication protocol.
 
 Because `DefaultRecoverable` delivers a batch of commands, we need to implement the method `appExecuteBatch`, that delivers an array of commands that need to be execute in a deterministic order and also produce deterministic replies. We can enforce a deterministic order of processing as follows:
 
@@ -229,9 +229,11 @@ Because `DefaultRecoverable` delivers a batch of commands, we need to implement 
             return replies;
         }
 
-After instantiating, we create the methods to processes the ordered and unordered request. Lets start by implementing `appExecuteOrdered` to process the ordered requests, to put in or remove values from the map. The original method, defined by the interface `bftsmart.tom.server.SingleExecutable` is called `executeOrdered(byte[] command, MessageContext msgCtx)`. This method in implemented in `DefaultSingleRecoverable` to perform basic actions to manage the state of the application. `DefaultSingleRecoverable` defines the method `appExecuteOrdered(byte[] command, MessageContext msgCtx)` for the application to implement the business logic.
+All requests delivered within a batch are ordered request. Unordered requests are never included in batches. 
 
-Our implementation of `appExecuteOrdered` will parse the command received to identify the operation. After that it will read the appropriate commands, perform the operations in the map and return the results to the protocol, that will forward it to the client.
+Lets start by implementing the `executeOrdered` method used in the above snippet, which processes those ordered requests. As we explained earlier, these requests represent either `put` or `remove` operation. Therefore, we implement half of the application's business logic in this method.
+
+The implementation of `executeOrdered` parses the request to identify it's operation type (`put` or `remove`). After that, it reads the respective arguments, applies the operations into the TreeMap and returns the result that will be delivered to the client that issued the request.
 
         public byte[] executeOrdered(byte[] command, MessageContext msgCtx) {
             ByteArrayInputStream in = new ByteArrayInputStream(command);
