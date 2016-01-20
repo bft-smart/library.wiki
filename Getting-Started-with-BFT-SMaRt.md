@@ -223,7 +223,7 @@ Because `DefaultRecoverable` delivers a batch of commands, we need to implement 
     
             byte[][] replies = new byte[command.length][];
             for (int i = 0; i < command.length; i++) {
-                replies[i] = (command[i], null);
+                replies[i] = executeSingle(command[i], null);
             }
     
             return replies;
