@@ -201,7 +201,7 @@ In our example, we extend the class `DefaultRecoverable`, which provides a basic
         Map<String, String> table;
     
         public TreeMapServer(int id) {
-            table = new TreeMap<String, String>();
+            table = new TreeMap<>();
             new ServiceReplica(id, this, this);
         }
     
