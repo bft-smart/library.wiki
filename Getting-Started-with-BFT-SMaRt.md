@@ -219,7 +219,7 @@ The `Map<String, String> table` is the actual object in which the data will be s
 Because `DefaultRecoverable` delivers a batch of commands, we need to implement the abstract method `appExecuteBatch`, that delivers an array of commands that need to be execute in a deterministic order and also produce deterministic replies. We can enforce a deterministic order of processing as follows:
 
         @Override
-        public byte[][] executeSingle(byte[][] command, MessageContext[] mcs) {
+        public byte[][] appExecuteBatch(byte[][] command, MessageContext[] mcs) {
     
             byte[][] replies = new byte[command.length][];
             for (int i = 0; i < command.length; i++) {
