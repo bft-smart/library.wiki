@@ -219,11 +219,11 @@ The `Map<String, String> table` is the actual object in which the data will be s
 Because `DefaultRecoverable` delivers a batch of commands, we need to implement the abstract method `appExecuteBatch`, that delivers an array of commands that need to be execute in a deterministic order and also produce deterministic replies. We can enforce a deterministic order of processing as follows:
 
         @Override
-        public byte[][] appExecuteBatch(byte[][] command, MessageContext[] mcs) {
+        public byte[][] executeSingle(byte[][] command, MessageContext[] mcs) {
     
             byte[][] replies = new byte[command.length][];
             for (int i = 0; i < command.length; i++) {
-                replies[i] = executeOrdered(command[i], null);
+                replies[i] = (command[i], null);
             }
     
             return replies;
@@ -231,11 +231,11 @@ Because `DefaultRecoverable` delivers a batch of commands, we need to implement 
 
 All requests delivered within a batch are ordered request. Unordered requests are never included in batches. 
 
-Lets start by implementing the `executeOrdered` method used in the above snippet, which processes those ordered requests. As we explained earlier, these requests represent either `put` or `remove` operation. Therefore, we implement half of the application's business logic in this method.
+Lets start by implementing the `executeSingle` method used in the above snippet, which processes those ordered requests. As we explained earlier, these requests represent either `put` or `remove` operation. Therefore, we implement half of the application's business logic in this method.
 
-The implementation of `executeOrdered` parses the request to identify it's operation type (`put` or `remove`). After that, it reads the respective arguments, applies the operations into the TreeMap and returns the result that will be delivered to the client that issued the request.
+The implementation of `executeSingle` parses the request to identify it's operation type (`put` or `remove`). After that, it reads the respective arguments, applies the operations into the TreeMap and returns the result that will be delivered to the client that issued the request.
 
-        public byte[] executeOrdered(byte[] command, MessageContext msgCtx) {
+        private byte[] executeSingle(byte[] command, MessageContext msgCtx) {
             ByteArrayInputStream in = new ByteArrayInputStream(command);
             DataInputStream dis = new DataInputStream(in);
             int reqType;
@@ -269,10 +269,10 @@ The implementation of `executeOrdered` parses the request to identify it's opera
             }
         }
 
-To process unordered requests, it is necessary to implement the abstract method `executeUnordered`. As explained earlier, these unordered operations are `get` and `size`.
+To process unordered requests, it is necessary to implement the abstract method `appExecuteUnordered`. As explained earlier, these unordered operations are `get` and `size`.
 
         @Override
-        public byte[] executeUnordered(byte[] command, MessageContext msgCtx) {
+        public byte[] appExecuteUnordered(byte[] command, MessageContext msgCtx) {
             ByteArrayInputStream in = new ByteArrayInputStream(command);
             DataInputStream dis = new DataInputStream(in);
             int reqType;
@@ -438,4 +438,3 @@ After that the text interface will be displayed and it will be possible to test 
 #### Code
 
 The complete source code for this example can be found [here](http://bft-smart.github.io/library/foo.zip).
-
