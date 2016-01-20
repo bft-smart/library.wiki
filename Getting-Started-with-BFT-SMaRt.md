@@ -437,4 +437,4 @@ After that the text interface will be displayed and it will be possible to test 
 
 #### Code
 
-The complete source code for this example can be found [here](http://bft-smart.github.io/library/foo.zip).
+The complete source code for this example can be found [here](http://bft-smart.github.io/library/foo.zip), and 'foo.jar' can be downloaded [here](http://bft-smart.github.io/library/foo.jar).
