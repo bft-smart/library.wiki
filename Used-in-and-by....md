@@ -4,7 +4,9 @@ Papers and Projects that use BFT-SMaRt.
 
 Projects in which components use BFT-SMaRt:
 
- * [Depspace](http://www.navigators.di.fc.ul.pt/software/depspace/)
+ * [Depspace](https://github.com/bft-smart/depspace)
+ * [SEGrid] (http://www.segrid.eu)
+ * [SUPERCLOUD] (http://supercloud-project.eu)
  * [TClouds](http://tclouds-project.eu)
  * [MASSIF](http://massif-project.eu/)
  * [SecFuNet](http://www.secfunet.eu/)
@@ -24,9 +26,25 @@ Papers describing different aspects of BFT-SMaRt:
 
 Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
+ * ...
+
+ * Bruno
+
+ * Extensible Distributed Coordination
+
+ * COP
+
+ * Visigoth Fault Model
+
+ * WHEAT
+
+ * Fábio Botelho, Alysson Bessani, Fernando Ramos, Paulo Ferreira. On the Design of Practical Fault-Tolerant SDN Controllers. EWSDN'14: 3rd European Workshop on Software Defined Networks. Budapest, Hungary. September 2014.
+
  * Alysson Bessani, Ricardo Mendes, Tiago Oliveira, Nuno Neves, Miguel Correia, Marcelo Pasin, Paulo Verissimo. SCFS: a Shared Cloud-backed File System. USENIX’14: USENIX Annual Technical Conference. Philadelphia, USA. June 2014.
 
  * Julian James Stephen, Patrick Eugster. Assured Cloud-Based Data Analysis with ClusterBFT. Middleware'13: The 14th ACM/IFIP/USENIX International Middleware Conference. Beijing, China. December 2013.
+
+* Fábio Botelho, Fernando Ramos, Diego Kreutz, Alysson Bessani. On the feasibility of a consistent and fault-tolerant data store for SDNs. EWSDN'13: 2nd European Workshop on Software Defined Networks. Berlin, Germany. October 2013.
 
  * Rolando Martins , Rajeev Gandhi , Priya Narasimhan , Soila Pertet , Antonio Casimiro , Diego Kreutz and Paulo Verissimo. Experiences with Fault-Injection in a Byzantine Fault-Tolerant Protocol. Middleware'13: The 14th ACM/IFIP/USENIX International Middleware Conference. Beijing, China. December 2013.
 
