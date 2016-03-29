@@ -1,6 +1,6 @@
 These are the projects and foundations that made BFT-SMaRt a reality. Many thanks to each one of them!
 
-BFT-SMaRt is mostly funded by European commission through projects TClouds (mainly) and MASSIF.
+BFT-SMaRt is mostly funded by European Commission through FP7 and H2020 program, more specifically in the context of projects SEGrid, SUPERCLOUD, TClouds and MASSIF.
 
 ![TClouds](http://bft-smart.github.io/library/images/logotclouds.png)
 
