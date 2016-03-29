@@ -44,7 +44,7 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * Julian James Stephen, Patrick Eugster. Assured Cloud-Based Data Analysis with ClusterBFT. Middleware'13: The 14th ACM/IFIP/USENIX International Middleware Conference. Beijing, China. December 2013.
 
-* Fábio Botelho, Fernando Ramos, Diego Kreutz, Alysson Bessani. On the feasibility of a consistent and fault-tolerant data store for SDNs. EWSDN'13: 2nd European Workshop on Software Defined Networks. Berlin, Germany. October 2013.
+ * Fábio Botelho, Fernando Ramos, Diego Kreutz, Alysson Bessani. On the feasibility of a consistent and fault-tolerant data store for SDNs. EWSDN'13: 2nd European Workshop on Software Defined Networks. Berlin, Germany. October 2013.
 
  * Rolando Martins , Rajeev Gandhi , Priya Narasimhan , Soila Pertet , Antonio Casimiro , Diego Kreutz and Paulo Verissimo. Experiences with Fault-Injection in a Byzantine Fault-Tolerant Protocol. Middleware'13: The 14th ACM/IFIP/USENIX International Middleware Conference. Beijing, China. December 2013.
 
