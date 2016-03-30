@@ -29,9 +29,9 @@ Papers describing different aspects of BFT-SMaRt:
 
 Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
- * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Hugo Cunha, Rodrigo da Rosa Righi, Douglas D.J. de Macedo. A cyber-resilient architecture for critical security services. Journal of Network and Computer Applications, volume 63, pages 173–189. March 2016.
-
  * Caio Costa, Eduardo Alchieri. Uso de Diversidade em Replicação de Máquina de Estados para Aumentar a Segurança das Aplicações. WPOS'15: Workshop da Pós-Graduação em Computação. Brasília, Brazil. October 2015.
+
+ * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Hugo Cunha, Rodrigo da Rosa Righi, Douglas D.J. de Macedo. A cyber-resilient architecture for critical security services. Journal of Network and Computer Applications, volume 63, pages 173–189. March 2016.
 
  * Rayol Neto, Bruno Barreto, Diego Kreutz, Aldri Santos, Eduardo Feitosa. FIT-LDAP: Um Serviço de Diretório Tolerante a Falhas e Intrusões. SBSeg'15: XV Simpósio Brasileiro em Segurança da Informação e de Sistemas Computacionais. Florianópolis, Brazil. November 2015.
 
