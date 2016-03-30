@@ -37,7 +37,7 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * João Sousa, Alysson Bessani. [Separating the WHEAT from the Chaff: An Empirical Design for Geo-Replicated State Machines](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/67/Document_for_Publication-Sousa2015wheat.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
 
- * Bruno Vavala, Nuno Ferreira Neves, Peter Steenkiste, [Securing Passive Replication Through Verification](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/62/Document_for_Publication-Vavala15SRDS.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
+ * Bruno Vavala, Nuno Ferreira Neves, Peter Steenkiste. [Securing Passive Replication Through Verification](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/62/Document_for_Publication-Vavala15SRDS.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
 
  * Porto, Daniel, et al. "Visigoth fault tolerance." Proceedings of the Tenth European Conference on Computer Systems. ACM, 2015.
 
