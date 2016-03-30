@@ -29,6 +29,8 @@ Papers describing different aspects of BFT-SMaRt:
 
 Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
+ * Costa, Caio, and Eduardo Alchieri. "Uso de Diversidade em Replicação de Máquina de Estados para Aumentar a Segurança das Aplicações."
+
  * Kreutz, Diego, et al. "A cyber-resilient architecture for critical security services." Journal of Network and Computer Applications 63 (2016): 173-189.
 
  * João Sousa, Alysson Bessani. [Separating the WHEAT from the Chaff: An Empirical Design for Geo-Replicated State Machines](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/67/Document_for_Publication-Sousa2015wheat.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
