@@ -29,7 +29,7 @@ Papers describing different aspects of BFT-SMaRt:
 
 Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
- * Caio Costa, Eduardo Alchieri. Uso de Diversidade em Replicação de Máquina de Estados para Aumentar a Segurança das Aplicações. WPOS'15: Workshop da Pós-Graduação em Computação. Brasília, Brasil. October 2105.
+ * Caio Costa, Eduardo Alchieri. Uso de Diversidade em Replicação de Máquina de Estados para Aumentar a Segurança das Aplicações. WPOS'15: Workshop da Pós-Graduação em Computação. Brasília, Brazil. October 2015.
 
  * Kreutz, Diego, et al. "A cyber-resilient architecture for critical security services." Journal of Network and Computer Applications 63 (2016): 173-189.
 
