@@ -45,11 +45,11 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * Tobias Distler, Christopher Bahn, Alysson Bessani, Frank Fischer, Flavio Junqueira. [Extensible distributed coordination](http://www.di.fc.ul.pt/~bessani/publications/eurosys15-edc.pdf). Eurosys'15: Proceedings of the Tenth European Conference on Computer Systems. Bordeaux, France. April 2015.
 
- * Fábio Botelho, Alysson Bessani, Fernando Ramos, Paulo Ferreira. On the Design of Practical Fault-Tolerant SDN Controllers. EWSDN'14: 3rd European Workshop on Software Defined Networks. Budapest, Hungary. September 2014.
+ * Fábio Botelho, Alysson Bessani, Fernando Ramos, Paulo Ferreira. [On the Design of Practical Fault-Tolerant SDN Controllers](http://www.di.fc.ul.pt/~bessani/publications/ewsdn14-ftcontroller.pdf). EWSDN'14: 3rd European Workshop on Software Defined Networks. Budapest, Hungary. September 2014.
 
- * Alysson Bessani, Ricardo Mendes, Tiago Oliveira, Nuno Neves, Miguel Correia, Marcelo Pasin, Paulo Verissimo. SCFS: a Shared Cloud-backed File System. USENIX’14: USENIX Annual Technical Conference. Philadelphia, USA. June 2014.
+ * Alysson Bessani, Ricardo Mendes, Tiago Oliveira, Nuno Neves, Miguel Correia, Marcelo Pasin, Paulo Verissimo. [SCFS: a Shared Cloud-backed File System](http://www.di.fc.ul.pt/~bessani/publications/usenix14-scfs.pdf). USENIX’14: USENIX Annual Technical Conference. Philadelphia, USA. June 2014.
 
- * Botelho, Fábio, et al. "Smartlight: A practical fault-tolerant SDN controller." arXiv preprint arXiv:1407.6062 (2014).
+ * Botelho, Fábio, et al. [Smartlight: A practical fault-tolerant SDN controller](http://arxiv.org/pdf/1407.6062.pdf). Technical Report 1407.6062. July 2014.
 
  * Kreutz, Diego, et al. "System design artifacts for resilient identification and authentication infrastructures." parameters 11 (2014): 12.
 
