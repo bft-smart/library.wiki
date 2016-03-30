@@ -18,8 +18,6 @@ Projects in which components use BFT-SMaRt:
 
 Papers describing different aspects of BFT-SMaRt:
 
- * João Sousa, Alysson Bessani. [Separating the WHEAT from the Chaff: An Empirical Design for Geo-Replicated State Machines](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/67/Document_for_Publication-Sousa2015wheat.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
-
  * Alysson Bessani, João Sousa, Eduardo Alchieri. [State Machine Replication for the Masses with BFT-SMaRt](http://www.di.fc.ul.pt/~bessani/publications/dsn14-bftsmart.pdf). DSN'14: The 2014 IEEE/IFIP International Conference on Dependable Systems and Networks. Atlanta, Georgia, USA. June 2014. An extended version is available as technical report [DI-FCUL-TR-2013-07](http://hdl.handle.net/10455/6897). October 2013.  (*we kindly ask researchers using BFT-SMaRt to cite this to make it easy for us to track references*)
 
  * Alysson Bessani, Marcel Santos, João Felix, Nuno Neves, Miguel Correia. [On the Efficiency of Durable State Machine Replication](http://www.di.fc.ul.pt/~bessani/publications/usenix13-dsmr.pdf). USENIX’13: USENIX Annual Technical Conference. San Jose, CA, USA. June 2013. 
@@ -28,6 +26,8 @@ Papers describing different aspects of BFT-SMaRt:
 
 
 Non-complete list of papers that use BFT-SMaRt or parts of its code base:
+
+ * João Sousa, Alysson Bessani. [Separating the WHEAT from the Chaff: An Empirical Design for Geo-Replicated State Machines](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/67/Document_for_Publication-Sousa2015wheat.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
 
  * ...
 
