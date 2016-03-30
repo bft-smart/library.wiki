@@ -53,9 +53,9 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Kaio Barbosa, Hugo Cunha. [System design artifacts for resilient identification and authentication infrastructures](https://www.thinkmind.org/index.php?view=article&articleid=icns_2014_3_20_10126). ICNS'14: The Tenth International Conference on Networking and Services. Chamonix, France. April 2014.
 
- * Kreutz, Diego, et al. [Towards secure and dependable authentication and authorization infrastructures](http://www.di.fc.ul.pt/~bessani/publications/prdc14-resilient.pdf). PRDC'14: 2014 IEEE 20th Pacific Rim International Symposium on Dependable Computing. Singapore. November 2014.
+ * Diego Kreutz, Alysson Bessani, Eduardo Feitosa, Hugo Cunha. [Towards secure and dependable authentication and authorization infrastructures](http://www.di.fc.ul.pt/~bessani/publications/prdc14-resilient.pdf). PRDC'14: The 20th IEEE Pacific Rim International Symposium on Dependable Computing. Singapore. November 2014.
 
- * Luiz, Aldelir Fernando, Lau Cheuk Lung, and Miguel Correia. "MITRA: byzantine fault-tolerant middleware for transaction processing on replicated databases." ACM SIGMOD Record 43.1 (2014): 32-38.
+ * Luiz, Aldelir Fernando, Lau Cheuk Lung, and Miguel Correia. [MITRA: byzantine fault-tolerant middleware for transaction processing on replicated databases](http://www.inf.ufsc.br/~lau.lung/article_sigmod.pdf). ACM SIGMOD, volume 43 issue 1, pages 32-38. March 2014.
 
  * Julian James Stephen, Patrick Eugster. Assured Cloud-Based Data Analysis with ClusterBFT. Middleware'13: The 14th ACM/IFIP/USENIX International Middleware Conference. Beijing, China. December 2013.
 
