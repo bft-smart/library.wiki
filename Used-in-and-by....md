@@ -49,9 +49,9 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * Alysson Bessani, Ricardo Mendes, Tiago Oliveira, Nuno Neves, Miguel Correia, Marcelo Pasin, Paulo Verissimo. [SCFS: a Shared Cloud-backed File System](http://www.di.fc.ul.pt/~bessani/publications/usenix14-scfs.pdf). USENIX’14: USENIX Annual Technical Conference. Philadelphia, USA. June 2014.
 
- * Botelho, Fábio, et al. [Smartlight: A practical fault-tolerant SDN controller](http://arxiv.org/pdf/1407.6062.pdf). Technical Report 1407.6062. July 2014.
+ * Fábio Botelho, Alysson Bessani, Fernando Ramos, Paulo Ferreira. [Smartlight: A practical fault-tolerant SDN controller](http://arxiv.org/pdf/1407.6062.pdf). Technical Report 1407.6062. July 2014.
 
- * Kreutz, Diego, et al. "System design artifacts for resilient identification and authentication infrastructures." parameters 11 (2014): 12.
+ * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Kaio Barbosa, Hugo Cunha. [System design artifacts for resilient identification and authentication infrastructures](https://www.thinkmind.org/index.php?view=article&articleid=icns_2014_3_20_10126). ICNS'14: The Tenth International Conference on Networking and Services. Chamonix, France. April 2014.
 
  * Kreutz, Diego, et al. "Towards secure and dependable authentication and authorization infrastructures." Dependable Computing (PRDC), 2014 IEEE 20th Pacific Rim International Symposium on. IEEE, 2014.
 
