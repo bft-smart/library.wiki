@@ -31,7 +31,7 @@ Projects in which components use BFT-SMaRt:
 
  * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Hugo Cunha, Rodrigo da Rosa Righi, Douglas D.J. de Macedo. [A cyber-resilient architecture for critical security services](http://www.sciencedirect.com/science/article/pii/S1084804516000539). Journal of Network and Computer Applications, volume 63, issue C, pages 173–189. Elsevier B.V. March 2016.
 
- * Johannes Behl, Tobias Distler, Rüdiger Kapitza. [Consensus-Oriented Parallelization: How to Earn Your First Million](https://www4.cs.fau.de/Publications/2015/behl_15_mw.pdf). Middleware'15: Proceedings of the 16th Annual Middleware Conference. December 2015.
+ * Johannes Behl, Tobias Distler, Rüdiger Kapitza. [Consensus-Oriented Parallelization: How to Earn Your First Million](https://www4.cs.fau.de/Publications/2015/behl_15_mw.pdf). Middleware'15: Proceedings of the 16th Annual Middleware Conference. Vancouver, Canada. December 2015.
 
  * Rayol Neto, Bruno Barreto, Diego Kreutz, Aldri Santos, Eduardo Feitosa. [FIT-LDAP: Um Serviço de Diretório Tolerante a Falhas e Intrusões](http://sbseg2015.univali.br/anais/SBSegCompletos/artigoCompleto04.pdf). SBSeg'15: XV Simpósio Brasileiro em Segurança da Informação e de Sistemas Computacionais. Florianópolis, Brazil. November 2015.
 
@@ -41,17 +41,17 @@ Projects in which components use BFT-SMaRt:
 
  * Bruno Vavala, Nuno Ferreira Neves, Peter Steenkiste. [Securing Passive Replication Through Verification](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/62/Document_for_Publication-Vavala15SRDS.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
 
- * Daniel Porto, João Leitão, Cheng Li, Allen Clement, Aniket Kate, Flavio Junqueira, Rodrigo Rodrigues. [Visigoth fault tolerance](http://www.gsd.inesc-id.pt/~rodrigo/vft_eurosys15.pdf). Eurosys'15: Proceedings of the Tenth European Conference on Computer Systems. Bordeaux, France. April 2015.
+ * Daniel Porto, João Leitão, Cheng Li, Allen Clement, Aniket Kate, Flavio Junqueira, Rodrigo Rodrigues. [Visigoth fault tolerance](http://www.gsd.inesc-id.pt/~rodrigo/vft_eurosys15.pdf). Eurosys'15: Proceedings of the 10th European Conference on Computer Systems. Bordeaux, France. April 2015.
 
- * Tobias Distler, Christopher Bahn, Alysson Bessani, Frank Fischer, Flavio Junqueira. [Extensible distributed coordination](http://www.di.fc.ul.pt/~bessani/publications/eurosys15-edc.pdf). Eurosys'15: Proceedings of the Tenth European Conference on Computer Systems. Bordeaux, France. April 2015.
+ * Tobias Distler, Christopher Bahn, Alysson Bessani, Frank Fischer, Flavio Junqueira. [Extensible distributed coordination](http://www.di.fc.ul.pt/~bessani/publications/eurosys15-edc.pdf). Eurosys'15: Proceedings of the 10th European Conference on Computer Systems. Bordeaux, France. April 2015.
 
  * Fábio Botelho, Alysson Bessani, Fernando Ramos, Paulo Ferreira. [On the Design of Practical Fault-Tolerant SDN Controllers](http://www.di.fc.ul.pt/~bessani/publications/ewsdn14-ftcontroller.pdf). EWSDN'14: 3rd European Workshop on Software Defined Networks. Budapest, Hungary. September 2014.
 
- * Alysson Bessani, Ricardo Mendes, Tiago Oliveira, Nuno Neves, Miguel Correia, Marcelo Pasin, Paulo Verissimo. [SCFS: a Shared Cloud-backed File System](http://www.di.fc.ul.pt/~bessani/publications/usenix14-scfs.pdf). USENIX’14: USENIX Annual Technical Conference. Philadelphia, USA. June 2014.
-
  * Fábio Botelho, Alysson Bessani, Fernando Ramos, Paulo Ferreira. [Smartlight: A practical fault-tolerant SDN controller](http://arxiv.org/pdf/1407.6062.pdf). Technical Report 1407.6062. July 2014.
 
- * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Kaio Barbosa, Hugo Cunha. [System design artifacts for resilient identification and authentication infrastructures](https://www.thinkmind.org/index.php?view=article&articleid=icns_2014_3_20_10126). ICNS'14: The Tenth International Conference on Networking and Services. Chamonix, France. April 2014.
+ * Alysson Bessani, Ricardo Mendes, Tiago Oliveira, Nuno Neves, Miguel Correia, Marcelo Pasin, Paulo Verissimo. [SCFS: a Shared Cloud-backed File System](http://www.di.fc.ul.pt/~bessani/publications/usenix14-scfs.pdf). USENIX’14: USENIX Annual Technical Conference. Philadelphia, USA. June 2014.
+
+ * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Kaio Barbosa, Hugo Cunha. [System design artifacts for resilient identification and authentication infrastructures](https://www.thinkmind.org/index.php?view=article&articleid=icns_2014_3_20_10126). ICNS'14: The 10th International Conference on Networking and Services. Chamonix, France. April 2014.
 
  * Diego Kreutz, Alysson Bessani, Eduardo Feitosa, Hugo Cunha. [Towards secure and dependable authentication and authorization infrastructures](http://www.di.fc.ul.pt/~bessani/publications/prdc14-resilient.pdf). PRDC'14: The 20th IEEE Pacific Rim International Symposium on Dependable Computing. Singapore. November 2014.
 
@@ -59,9 +59,9 @@ Projects in which components use BFT-SMaRt:
 
  * Julian James Stephen, Patrick Eugster. [Assured Cloud-Based Data Analysis with ClusterBFT](http://link.springer.com/chapter/10.1007/978-3-642-45065-5_5). Middleware'13: The 14th ACM/IFIP/USENIX International Middleware Conference. Beijing, China. December 2013.
 
- * Fábio Botelho, Fernando Ramos, Diego Kreutz, Alysson Bessani. [On the feasibility of a consistent and fault-tolerant data store for SDNs](http://www.di.fc.ul.pt/~bessani/publications/ewsdn13-consistency.pdf). EWSDN'13: 2nd European Workshop on Software Defined Networks. Berlin, Germany. October 2013.
-
  * Rolando Martins , Rajeev Gandhi , Priya Narasimhan , Soila Pertet , Antonio Casimiro , Diego Kreutz, Paulo Verissimo. [Experiences with Fault-Injection in a Byzantine Fault-Tolerant Protocol](http://link.springer.com/chapter/10.1007%2F978-3-642-45065-5_3). Middleware'13: The 14th ACM/IFIP/USENIX International Middleware Conference. Beijing, China. December 2013.
+
+ * Fábio Botelho, Fernando Ramos, Diego Kreutz, Alysson Bessani. [On the feasibility of a consistent and fault-tolerant data store for SDNs](http://www.di.fc.ul.pt/~bessani/publications/ewsdn13-consistency.pdf). EWSDN'13: 2nd European Workshop on Software Defined Networks. Berlin, Germany. October 2013.
 
  * Vinicius Cogo, André Nogueira, João Sousa, Marcelo Pasin, Hans P. Reiser, Alysson Bessani. [FITCH: Supporting Adaptive Replicated Services in the Cloud](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/0/0c/Document_for_Publication-Cogo13fitch.pdf). DAIS'13: 13th International IFIP Conference on Distributed Applications and Interoperable Systems. Florence, Italy. June 2013.
 
