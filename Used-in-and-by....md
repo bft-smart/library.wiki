@@ -43,7 +43,7 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * Johannes Behl, Tobias Distler, Rüdiger Kapitza. [Consensus-Oriented Parallelization: How to Earn Your First Million](https://www4.cs.fau.de/Publications/2015/behl_15_mw.pdf). Middleware'15: Proceedings of the 16th Annual Middleware Conference. December 2015.
 
- * Distler, Tobias, et al. "Extensible distributed coordination." Proceedings of the Tenth European Conference on Computer Systems. ACM, 2015.
+ * Tobias Distler, Christopher Bahn, Alysson Bessani, Frank Fischer, Flavio Junqueira. [Extensible distributed coordination](http://www.di.fc.ul.pt/~bessani/publications/eurosys15-edc.pdf). Eurosys'15: Proceedings of the Tenth European Conference on Computer Systems. Bordeaux, France. April 2015.
 
  * Fábio Botelho, Alysson Bessani, Fernando Ramos, Paulo Ferreira. On the Design of Practical Fault-Tolerant SDN Controllers. EWSDN'14: 3rd European Workshop on Software Defined Networks. Budapest, Hungary. September 2014.
 
