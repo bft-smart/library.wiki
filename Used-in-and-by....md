@@ -53,7 +53,7 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Kaio Barbosa, Hugo Cunha. [System design artifacts for resilient identification and authentication infrastructures](https://www.thinkmind.org/index.php?view=article&articleid=icns_2014_3_20_10126). ICNS'14: The Tenth International Conference on Networking and Services. Chamonix, France. April 2014.
 
- * Kreutz, Diego, et al. "Towards secure and dependable authentication and authorization infrastructures." Dependable Computing (PRDC), 2014 IEEE 20th Pacific Rim International Symposium on. IEEE, 2014.
+ * Kreutz, Diego, et al. [Towards secure and dependable authentication and authorization infrastructures](http://www.di.fc.ul.pt/~bessani/publications/prdc14-resilient.pdf). PRDC'14: 2014 IEEE 20th Pacific Rim International Symposium on Dependable Computing. Singapore. November 2014.
 
  * Luiz, Aldelir Fernando, Lau Cheuk Lung, and Miguel Correia. "MITRA: byzantine fault-tolerant middleware for transaction processing on replicated databases." ACM SIGMOD Record 43.1 (2014): 32-38.
 
