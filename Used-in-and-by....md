@@ -29,17 +29,13 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * João Sousa, Alysson Bessani. [Separating the WHEAT from the Chaff: An Empirical Design for Geo-Replicated State Machines](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/67/Document_for_Publication-Sousa2015wheat.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
 
- * ...
+ * Bruno Vavala, Nuno Ferreira Neves, Peter Steenkiste, “Securing Passive Replication Through Verification”, in Proceedings of the 34th Symposium on Reliable Distributed Systems (SRDS), Montreal, Canada, Sept. 2015.
 
- * Bruno
+ * Porto, Daniel, et al. "Visigoth fault tolerance." Proceedings of the Tenth European Conference on Computer Systems. ACM, 2015.
 
- * Extensible Distributed Coordination
+ * Behl, Johannes, Tobias Distler, and Rüdiger Kapitza. "Consensus-Oriented Parallelization: How to Earn Your First Million." Proceedings of the 16th Annual Middleware Conference. ACM, 2015.
 
- * COP
-
- * Visigoth Fault Model
-
- * WHEAT
+ * Distler, Tobias, et al. "Extensible distributed coordination." Proceedings of the Tenth European Conference on Computer Systems. ACM, 2015.
 
  * Fábio Botelho, Alysson Bessani, Fernando Ramos, Paulo Ferreira. On the Design of Practical Fault-Tolerant SDN Controllers. EWSDN'14: 3rd European Workshop on Software Defined Networks. Budapest, Hungary. September 2014.
 
