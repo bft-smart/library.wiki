@@ -29,11 +29,11 @@ Papers describing different aspects of BFT-SMaRt:
 
 Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
- * Caio Costa, Eduardo Alchieri. Uso de Diversidade em Replicação de Máquina de Estados para Aumentar a Segurança das Aplicações. WPOS'15: Workshop da Pós-Graduação em Computação. Brasília, Brazil. October 2015.
+ * Caio Costa, Eduardo Alchieri. [Uso de Diversidade em Replicação de Máquina de Estados para Aumentar a Segurança das Aplicações](http://wpos.cic.unb.br/artigos/201540.pdf). WPOS'15: Workshop da Pós-Graduação em Computação. Brasília, Brazil. October 2015.
 
  * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Hugo Cunha, Rodrigo da Rosa Righi, Douglas D.J. de Macedo. A cyber-resilient architecture for critical security services. Journal of Network and Computer Applications, volume 63, pages 173–189. March 2016.
 
- * Rayol Neto, Bruno Barreto, Diego Kreutz, Aldri Santos, Eduardo Feitosa. FIT-LDAP: Um Serviço de Diretório Tolerante a Falhas e Intrusões. SBSeg'15: XV Simpósio Brasileiro em Segurança da Informação e de Sistemas Computacionais. Florianópolis, Brazil. November 2015.
+ * Rayol Neto, Bruno Barreto, Diego Kreutz, Aldri Santos, Eduardo Feitosa. [FIT-LDAP: Um Serviço de Diretório Tolerante a Falhas e Intrusões](http://sbseg2015.univali.br/anais/SBSegCompletos/artigoCompleto04.pdf). SBSeg'15: XV Simpósio Brasileiro em Segurança da Informação e de Sistemas Computacionais. Florianópolis, Brazil. November 2015.
 
  * João Sousa, Alysson Bessani. [Separating the WHEAT from the Chaff: An Empirical Design for Geo-Replicated State Machines](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/67/Document_for_Publication-Sousa2015wheat.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
 
