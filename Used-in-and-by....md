@@ -16,7 +16,7 @@ Projects in which components use BFT-SMaRt:
 
 ### Papers
 
-# Papers describing different aspects of BFT-SMaRt:
+**Papers describing different aspects of BFT-SMaRt:**
 
  * Bessani, Alysson Neves, and Eduardo Alchieri. [A Guided Tour on the Theory and Practice of State Machine Replication](http://www.di.fc.ul.pt/~bessani/publications/tutorial-smr.pdf).
 
@@ -27,7 +27,7 @@ Projects in which components use BFT-SMaRt:
  * João Sousa, Alysson Bessani. [From Byzantine Consensus to BFT State Machine Replication: A Latency-optimal transformation](http://www.di.fc.ul.pt/~bessani/publications/edcc12-modsmart.pdf). EDCC'12: The 9th European Conference on Dependable Computing. Sibiu, Romania. May 2012.
 
 
-Non-complete list of papers that use BFT-SMaRt or parts of its code base:
+**Non-complete list of papers that use BFT-SMaRt or parts of its code base:**
 
  * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Hugo Cunha, Rodrigo da Rosa Righi, Douglas D.J. de Macedo. [A cyber-resilient architecture for critical security services](http://www.sciencedirect.com/science/article/pii/S1084804516000539). Journal of Network and Computer Applications, volume 63, issue C, pages 173–189. Elsevier B.V. March 2016.
 
