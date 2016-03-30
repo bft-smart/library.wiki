@@ -33,6 +33,8 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Hugo Cunha, Rodrigo da Rosa Righi, Douglas D.J. de Macedo. [A cyber-resilient architecture for critical security services](http://www.sciencedirect.com/science/article/pii/S1084804516000539). Journal of Network and Computer Applications, volume 63, pages 173–189. March 2016.
 
+ * Johannes Behl, Tobias Distler, Rüdiger Kapitza. [Consensus-Oriented Parallelization: How to Earn Your First Million](https://www4.cs.fau.de/Publications/2015/behl_15_mw.pdf). Middleware'15: Proceedings of the 16th Annual Middleware Conference. December 2015.
+
  * Rayol Neto, Bruno Barreto, Diego Kreutz, Aldri Santos, Eduardo Feitosa. [FIT-LDAP: Um Serviço de Diretório Tolerante a Falhas e Intrusões](http://sbseg2015.univali.br/anais/SBSegCompletos/artigoCompleto04.pdf). SBSeg'15: XV Simpósio Brasileiro em Segurança da Informação e de Sistemas Computacionais. Florianópolis, Brazil. November 2015.
 
  * João Sousa, Alysson Bessani. [Separating the WHEAT from the Chaff: An Empirical Design for Geo-Replicated State Machines](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/67/Document_for_Publication-Sousa2015wheat.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
@@ -40,8 +42,6 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
  * Bruno Vavala, Nuno Ferreira Neves, Peter Steenkiste. [Securing Passive Replication Through Verification](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/62/Document_for_Publication-Vavala15SRDS.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
 
  * Daniel Porto, João Leitão, Cheng Li, Allen Clement, Aniket Kate, Flavio Junqueira, Rodrigo Rodrigues. [Visigoth fault tolerance](http://www.gsd.inesc-id.pt/~rodrigo/vft_eurosys15.pdf). Eurosys'15: Proceedings of the Tenth European Conference on Computer Systems. Bordeaux, France. April 2015.
-
- * Johannes Behl, Tobias Distler, Rüdiger Kapitza. [Consensus-Oriented Parallelization: How to Earn Your First Million](https://www4.cs.fau.de/Publications/2015/behl_15_mw.pdf). Middleware'15: Proceedings of the 16th Annual Middleware Conference. December 2015.
 
  * Tobias Distler, Christopher Bahn, Alysson Bessani, Frank Fischer, Flavio Junqueira. [Extensible distributed coordination](http://www.di.fc.ul.pt/~bessani/publications/eurosys15-edc.pdf). Eurosys'15: Proceedings of the Tenth European Conference on Computer Systems. Bordeaux, France. April 2015.
 
