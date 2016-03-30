@@ -41,7 +41,7 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * Daniel Porto, João Leitão, Cheng Li, Allen Clement, Aniket Kate, Flavio Junqueira, Rodrigo Rodrigues. [Visigoth fault tolerance](http://www.gsd.inesc-id.pt/~rodrigo/vft_eurosys15.pdf). Eurosys'15: Proceedings of the Tenth European Conference on Computer Systems. Bordeaux, France. April 2015.
 
- * Behl, Johannes, Tobias Distler, and Rüdiger Kapitza. "Consensus-Oriented Parallelization: How to Earn Your First Million." Proceedings of the 16th Annual Middleware Conference. ACM, 2015.
+ * Johannes Behl, Tobias Distler, Rüdiger Kapitza. [Consensus-Oriented Parallelization: How to Earn Your First Million](https://www4.cs.fau.de/Publications/2015/behl_15_mw.pdf). Middleware'15: Proceedings of the 16th Annual Middleware Conference. December 2015.
 
  * Distler, Tobias, et al. "Extensible distributed coordination." Proceedings of the Tenth European Conference on Computer Systems. ACM, 2015.
 
