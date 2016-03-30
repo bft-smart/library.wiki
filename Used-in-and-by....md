@@ -39,7 +39,7 @@ Non-complete list of papers that use BFT-SMaRt or parts of its code base:
 
  * Bruno Vavala, Nuno Ferreira Neves, Peter Steenkiste. [Securing Passive Replication Through Verification](http://www.navigators.di.fc.ul.pt/w2/img_auth.php/6/62/Document_for_Publication-Vavala15SRDS.pdf). SRDS'15: The IEEE 34th Symposium on Reliable Distributed Systems. Montreal, Quebec, Canada. September 2015.
 
- * Porto, Daniel, et al. "Visigoth fault tolerance." Proceedings of the Tenth European Conference on Computer Systems. ACM, 2015.
+ * Daniel Porto, João Leitão, Cheng Li, Allen Clement, Aniket Kate, Flavio Junqueira, Rodrigo Rodrigues. [Visigoth fault tolerance](http://www.gsd.inesc-id.pt/~rodrigo/vft_eurosys15.pdf). Eurosys'15: Proceedings of the Tenth European Conference on Computer Systems. Bordeaux, France. April 2015.
 
  * Behl, Johannes, Tobias Distler, and Rüdiger Kapitza. "Consensus-Oriented Parallelization: How to Earn Your First Million." Proceedings of the 16th Annual Middleware Conference. ACM, 2015.
 
