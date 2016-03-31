@@ -2,9 +2,9 @@ These are the projects and foundations that made BFT-SMaRt a reality. Many thank
 
 BFT-SMaRt is mostly funded by European Commission through FP7 and H2020 programs, more specifically in the context of projects SEGrid, SUPERCLOUD, TClouds and MASSIF.
 
-![SuperClouds](https://supercloud-project.eu/images/logo/Supercloud_4C_pos_WEB.png)
+![SuperClouds](http://bft-smart.github.io/library/images/supercloud-logo.png)
 
-![SEgrid](http://www.segrid.eu/wp-content/uploads/2015/12/Segrid-Logo-2-KLEIN-02.png)
+![SEgrid](http://bft-smart.github.io/library/images/segrid-logo.png)
 
 ![TClouds](http://bft-smart.github.io/library/images/logotclouds.png)
 
