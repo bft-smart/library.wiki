@@ -24,10 +24,10 @@ For each line, the first parameter is the replica ID. The second parameter is th
 
 If you wish to install all BFT-SMaRt replicas in the same host, do not forget to assign different ports to each replica, like this:
 
-    0 127.0.0.1 10001
-    1 127.0.0.1 11001
-    2 127.0.0.1 12001
-    3 127.0.0.1 13001
+    0 127.0.0.1 10000
+    1 127.0.0.1 11000
+    2 127.0.0.1 12000
+    3 127.0.0.1 13000
 
 By now you should be able to start replicas and run demo examples included in BFT-SMaRt binary. Instructions to run these demos can be found at our [Demos page](https://github.com/bft-smart/library/wiki/BFT-SMaRt-Demos).
 
