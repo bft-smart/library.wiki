@@ -63,3 +63,7 @@ The command line to start the client is:
     runscripts/smartrun.sh bftsmart.demo.bftmap.BFTMapInteractiveClient <client_id>
 
 After start the client, instructions will be displayed on how to input values.
+
+## Yahoo! Cloud Serving Benchmark
+
+You can run a Yahoo! Cloud Serving Benchmark (YCSB) with BFT-SMaRt by executing the scripts './runscripts/startReplicaYCSB.sh' and './runscripts/ycsbClient.sh'.
