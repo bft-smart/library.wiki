@@ -26,4 +26,4 @@ Regardless of which state transfer protocol is used, developers must avoid using
 
 ###### When invoking the reconfiguration protocol, always propagate the current ``config/currentView`` among processes.
 
-everytime you use the reconfiguration protocol, you must make sure that all replicas and the host where you invoke the above commands have the latest ``config/currentView`` file. The current implementation of BFT-SMaRt does not provide any mechanism to distribute this file, so you will need to distribute it on your own (e.g., using the 'scp' command). You also need to make sure that any client that starts executing can read from the latest ``config/currentView`` file.
+Everytime you use the reconfiguration protocol, you must make sure that all replicas and the host where you invoke the above commands have the latest ``config/currentView`` file. The current implementation of BFT-SMaRt does not provide any mechanism to distribute this file, so you will need to distribute it on your own (e.g., using the 'scp' command). You also need to make sure that any client that starts executing can read from the latest ``config/currentView`` file.
