@@ -6,10 +6,10 @@ BFT-SMaRt has a configuration file with options to run the protocol. The configu
 Before running the protocol, the configuration file config/hosts.config must be updated with the information about the servers where the protocol is being executed. The file is in the format:
 
     #server id, address and port (the ids from 0 to n-1 are the service replicas)
-    0 localhost 11234
-    1 localhost 11235 
-    2 localhost 11236
-    3 localhost 11237
+    0 127.0.0.1 10000
+    1 127.0.0.1 11000
+    2 127.0.0.1 12000
+    3 127.0.0.1 13000
 
 There is a script created to setup the packages and required libraries. This script is "runsmart.bat" in Windows and "runsmart.sh" script em UNIX-like systems (Linux, MacOS, etc.). These scripts can easily be adapted to run other demos or use BFT-SMaRt in other operating systems. It is important to run the scripts from the BFT-SMaRt root folder, as it is considered the base do find the libraries.
 
