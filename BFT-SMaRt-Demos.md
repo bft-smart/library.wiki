@@ -37,7 +37,7 @@ if `<increment>` equals 0 the request will be read-only. Default `<number of ope
 
 ## Random
 
-This demo consists of random generation of arguments and an operator that is applied to them. It can be executed similarly to the CounterDemo, but using the 'RandomServer' and 'RandomClient' classes located in the package 'bftsmart.demo.random'.
+This demo consists of random generation of arguments and an operator that is applied to them. It can be executed similarly to the Counter demo, but using the 'RandomServer' and 'RandomClient' classes located in the package 'bftsmart.demo.random'.
 
 ## BFTMap
 
