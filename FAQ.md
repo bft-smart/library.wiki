@@ -2,7 +2,7 @@ In this page we list and answer common questions that new users asks when runnin
 
 **1. I have download BFT-SMaRt from the project's page. What's next? How can I use it? Is there an example?**
 
-BFT-SMaRt code comes with several demonstration examples. [This page](https://github.com/bft-smart/library/wiki/BFT-SMaRt-Demos) has a description of some of these demos and how to run them.
+BFT-SMaRt code comes with several demonstration examples. [This page](https://github.com/bft-smart/library/wiki/BFT-SMaRt-Demos) has a description of some of these demos and how to run them. You can also check out [our tutorial](https://github.com/bft-smart/library/wiki/Getting-Started-with-BFT-SMaRt).
 
 **2. How can I extend BFT-SMaRt to replicate the business logic for my application?**
 
