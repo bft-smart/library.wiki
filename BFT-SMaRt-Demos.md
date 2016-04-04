@@ -20,7 +20,7 @@ The parameter system.communication.useSignatures in system.config defines if sig
 
 !CounterServer is an application where clients submits messages to replica, messages are ordered and the throughput is displayed to the user. It has no real application but is useful to verify the system functioning and performance.
 
-### Start the servers (4 replicas, to tolerate 1 fault)
+#### Start the servers (4 replicas, to tolerate 1 fault)
 
     runscripts/smartrun.sh bftsmart.demo.counter.CounterServer 0
     runscripts/smartrun.sh bftsmart.demo.counter.CounterServer 1
@@ -29,7 +29,7 @@ The parameter system.communication.useSignatures in system.config defines if sig
 
 The only parameter is the replica id that must be assigned sequentially starting on 0.
 
-### Start a client
+#### Start a client
 
 if `<increment>` equals 0 the request will be read-only. Default `<number of operations>` equals 1000
 
@@ -44,7 +44,7 @@ This demo consists of random generation of arguments and an operator that is app
 BFTMap is a table of tables simulating a database.
 It creates a !HashMap in the server and the replicas maintain the state of the table with the operations executed by the clients.
 
-### Start the servers (4 replicas, to tolerate 1 fault)
+#### Start the servers (4 replicas, to tolerate 1 fault)
 
     runscripts/smartrun.sh bftsmart.demo.bftmap.BFTMapServer 0
     runscripts/smartrun.sh bftsmart.demo.bftmap.BFTMapServer 1
@@ -53,7 +53,7 @@ It creates a !HashMap in the server and the replicas maintain the state of the t
 
 The only parameter is the replica id that must be assigned sequentially starting on 0.
 
-### Start a client
+#### Start a client
 
     runscripts/smartrun.sh bftsmart.demo.bftmap.BFTMapClient <client_id>
 
