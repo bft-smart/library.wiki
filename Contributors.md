@@ -6,6 +6,6 @@ These are the researcher's names whose work made what BFT-SMaRt is today.
 
 * Marcel Santos
 * Eduardo Alchieri
+* Paulo Sousa
 * Miguel Henriques
 * Vinicius Cogo
-* Paulo Sousa
