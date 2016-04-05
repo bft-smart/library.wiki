@@ -14,13 +14,7 @@ The class `bftsmart.tom.ServiceProxy` provides the methods for clients to send r
 
 **4. I try to run BFT-SMaRt but it is not working. I keep getting messages claiming that a replica cannot connect to the others, messages about timeout or messages being forwarded to some replica. Am I doing something wrong?**
 
-BFT-SMaRt is a replication protocol comprised of several pieces like state transfer, leader change and reconfiguration. Because of those small details, there is a lot of configuration parameters and options to "tune up" BFT-SMaRt to the needs of the application being replicated. However, there are some common practices to make BFT-SMaRt work as expected for most of the cases.
-
-Before starting BFT-SMaRt replicas, be sure that the IP addresses of the replicas is correctly configured in `config/hosts.config` in all replicas and that each replica has the port defined accepting messages. Keep in mind that you should always use IP addresses instead of hostnames.
-
-Before initializing BFT-SMaRt replicas (not when replicas crash and restart), make sure to delete the file `config/currentView`. This file is used to keep track of the latest group membership, but when starting the system, it may point to an updated membership.
-
-Clients requests should not be issued before all replicas have been properly initialized. Replicas are ready to process client requests when each one outputs '(DeliveryThread.run) canDeliver released.' in the console., Moreover, always make sure that each client uses an unique ID. Otherwise, clients may not be able to complete their operations due to conflicting IDs in the system.
+BFT-SMaRt is a replication protocol comprised of several pieces like state transfer, leader change and reconfiguration. Because of those small details, there is a lot of configuration parameters and options to "tune up" BFT-SMaRt to the needs of the application being replicated. However, there are some common practices to make BFT-SMaRt work as expected for most of the cases. Read our [deployment guidelines](https://github.com/bft-smart/library/wiki/Deployment-Guidelines) to learn what these practices are.
 
 **5. When I force a replica to crash, re-start it and kill another replica, the protocol stops working. What is wrong?**
 
