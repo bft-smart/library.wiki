@@ -24,6 +24,6 @@ The state transfer protocol has several steps and takes some time until a replic
 
 The leader of the protocol is not chosen by the client or the anyone that administer the system. The protocol votes for new leader if a request timeout is triggered, be it because the leader stops behaving as expected, networks delays or more requests queued than the system is able to process.
 
-**7. I found a bug in BFT-SMaRt. Is there a way to open a ticket or submit a patch proposal?**
+**7. I found a bug in BFT-SMaRt. What do I do?**
 
-You can post your findings github's issue tracker or [contact us](https://github.com/bft-smart/library/wiki/Contributors).
+You can report problems at issue tracker of this repository or [contact us](https://github.com/bft-smart/library/wiki/Contributors).
