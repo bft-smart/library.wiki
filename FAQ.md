@@ -28,10 +28,10 @@ Finally, if you are getting timeout messages it is possible that the application
 
 The state transfer protocol has several steps and takes some time until a replica is considered recovered. In the case above, we consider that the number of faults tolerated is one, so, we can't have any other fault until the replica is recovered. To test it properly, the first replica has to be killed and re-started so that the state transfer is trigered. The replica will ask the state for the other replicas, receive it, install it and, only after that it will start processing the requests that were added to its queue while the state was being installed. It may take some time to synchronize the processing with the other replicas. The replica is considered to be recovered after it finishes installing its state. Only then the protocol can tolerate faults in another replica.
 
-**6. I found a bug in BFT-SMaRt. Is there a way to open a ticket or submit a patch proposal?**
-
-You can post your findings github's issue tracker or email us. We will reply as soon as possible.
-
-**7. How can I change the leader in BFT-SMaRt?**
+**6. How can I change the leader in BFT-SMaRt?**
 
 The leader of the protocol is not chosen by the client or the anyone that administer the system. The protocol votes for new leader if a request timeout is triggered, be it because the leader stops behaving as expected, networks delays or more requests queued than the system is able to process.
+
+**7. I found a bug in BFT-SMaRt. Is there a way to open a ticket or submit a patch proposal?**
+
+You can post your findings github's issue tracker or email us. We will reply as soon as possible.
