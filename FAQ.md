@@ -26,4 +26,4 @@ The leader of the protocol is not chosen by the client or the anyone that admini
 
 **7. I found a bug in BFT-SMaRt. What do I do?**
 
-You can report problems at issue tracker of this repository or [contact us](https://github.com/bft-smart/library/wiki/Contributors).
+You can report problems at the issue tracker of this repository or [contact us](https://github.com/bft-smart/library/wiki/Contributors).
