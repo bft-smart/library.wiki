@@ -28,9 +28,9 @@ The state transfer protocol has several steps and takes some time until a replic
 
 You can post your findings github's issue tracker or email us. We will reply as soon as possible.
 
-**7. Should I start all replicas before accepting client's requests?**
+**7. How many replicas do I need to keep my service working?**
 
-The BFT-SMaRt protocol works with the assumption of 3f-1 replicas, where f is the number of faulty replicas. Considering that, for f equals 1, only three replicas are required for the protocol to work. For f equals 2, five replicas are needed and so on. Remember that, having only the necessary replicas running, the system cannot tolerate any additional faults, since replicas that are still obtaining their state are considered faulty until they fetch and install such state.
+The BFT-SMaRt protocol works with the assumption that the system is comprised by at least `3f-1` replicas, where `f` is the number of replicas that can be faulty. Replicas that do not fail are said to be _correct_. Considering that, for `f = 1`, only three correct replicas (out of a total of 4) are required for the protocol to make progress. If `f = 2`, 5 correct replicas are needed and so on. Moreover, having only the correct replicas executing, the system will not tolerate any more faults.
 
 **8. How can I change the leader in BFT-SMaRt?**
 
