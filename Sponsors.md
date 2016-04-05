@@ -17,6 +17,6 @@ It is also partially funded by FCT, the portuguese foundation for science and te
 
 ![TRONE](http://bft-smart.github.io/library/images/logotrone.jpg)
 
-The roots of BFT-SMaRt (JBP) was funded by CNPq, a brazilian scientific funding agency.
+The birth of BFT-SMaRt (dubbed JBP at the time) was funded by CNPq, a brazilian scientific funding agency.
 
 ![CNPQ](http://bft-smart.github.io/library/images/logocnpq.jpg)
