@@ -6,4 +6,4 @@ A list of present and past sponsors and contributors for this project can be fou
 
 A non-complete list of scientific publications that either describe or use BFT-SMaRt can be found [here](https://github.com/bft-smart/library/wiki/Used-in-and-by...).
 
-If you are running into problems while deploying BFT-SMaRt, the solution might be already explained in our [FAQ](https://github.com/bft-smart/library/wiki/Getting-Started-with-BFT-SMaRt) or [Deployment Guidelines](https://github.com/bft-smart/library/wiki/Deployment-Guidelines).
+If you are running into problems while deploying BFT-SMaRt, the solution might be already explained in our [FAQ](https://github.com/bft-smart/library/wiki/FAQ) or [Deployment Guidelines](https://github.com/bft-smart/library/wiki/Deployment-Guidelines).
