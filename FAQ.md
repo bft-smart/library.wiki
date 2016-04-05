@@ -12,7 +12,7 @@ The BFT-SMaRt protocol works with the assumption that the system is comprised by
 
 The class `bftsmart.tom.ServiceProxy` provides the methods for clients to send requests and receive responses from BFT-SMaRt. In the server side, there are many interfaces in the package `bftsmart.tom.server` to be implemented depending on the behavior desired by the user. The main ones are `Executable` and `Recoverable`, to implement the processing of requests from the application and state management, respectively. You can save some time and effort by using our "off-the-shelf" implementations, by extending classes from package `bftsmart.tom.server.defaultservices`. Abstract class `DefaultRecoverable` offers the most stable implementation.
 
-**4. I try to run BFT-SMaRt but it is not working. I keep receiving messages that it can't connect to replicas, messages about timeout or messages saying that it is forwarding messages to some replica. Am I doing something wrong?**
+**4. I try to run BFT-SMaRt but it is not working. I keep getting messages claiming that a replica cannot connect to the others, messages about timeout or messages being forwarded to some replica. Am I doing something wrong?**
 
 BFT-SMaRt is a replication protocol comprised of several pieces like state transfer, leader change and reconfiguration. Because of those small details, there is a lot of configuration parameters and options to "tune up" BFT-SMaRt to the needs of the application being replicated. However, there are some common practices to make BFT-SMaRt work as expected for most of the cases.
 
@@ -21,8 +21,6 @@ Before starting BFT-SMaRt replicas, be sure that the IP addresses of the replica
 Before initializing BFT-SMaRt replicas (not when replicas crash and restart), make sure to delete the file `config/currentView`. This file is used to keep track of the latest group membership, but when starting the system, it may point to an updated membership.
 
 Clients requests should not be issued before all replicas have been properly initialized. Replicas are ready to process client requests when each one outputs '(DeliveryThread.run) canDeliver released.' in the console., Moreover, always make sure that each client uses an unique ID. Otherwise, clients may not be able to complete their operations due to conflicting IDs in the system.
-
-Finally, if you are getting timeout messages it is possible that the application you are running takes too long to process the requests or the network delay is too high and propose messages from the leader don't arrive in time, so replicas may start the leader change protocol. To prevent that, try to increase the `system.totalordermulticast.timeout` parameter in `config/system.config`.
 
 **5. When I force a replica to crash, re-start it and kill another replica, the protocol stops working. What is wrong?**
 
