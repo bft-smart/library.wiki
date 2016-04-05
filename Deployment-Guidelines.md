@@ -12,6 +12,10 @@ If some (or all) replicas are deployed/executed within the same machine (127.0.0
 
 Clients requests should not be issued before all replicas have been properly initialized. Replicas are ready to process client requests when each one outputs '(DeliveryThread.run) canDeliver released.' in the console.
 
+###### Adjust the requests' timeout to your own system
+
+If you are getting timeout messages, it is possible that the application you are running takes too long to process the requests or the network delay is too high and PROPOSE messages from the leader don't arrive in time, so replicas may start the leader change protocol. To prevent that, try to increase the `system.totalordermulticast.timeout` parameter in `config/system.config`.
+
 ###### Always delete ``config/currentView`` before initializing your system.
 
 Never forget to delete the ``config/currentView`` file after you modify ``config/hosts.config`` or ``config/system.config``. If ``config/currentView`` exists, BFT-SMaRt always fetches the group configuration from this file first. Otherwise, BFT-SMaRt fetches information from the other files and creates ``config/currentView`` from scratch. Note that ``config/currentView`` only stores information related to the group of replicas. You do not need to delete this file if, for instance, you want to enable the debugger or change the value of the request timeout.
