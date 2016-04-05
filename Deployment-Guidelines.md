@@ -12,7 +12,7 @@ If some (or all) replicas are deployed/executed within the same machine (127.0.0
 
 Clients requests should not be issued before all replicas have been properly initialized. Replicas are ready to process client requests when each one outputs '(DeliveryThread.run) canDeliver released.' in the console.
 
-###### Adjust the requests' timeout to your own system
+###### Adjust the requests' timeout to your own system.
 
 If you are getting timeout messages, it is possible that the application you are running takes too long to process the requests or the network delay is too high and PROPOSE messages from the leader don't arrive in time, so replicas may start the leader change protocol. To prevent that, try to increase the `system.totalordermulticast.timeout` parameter in `config/system.config`.
 
