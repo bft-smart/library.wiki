@@ -6,7 +6,7 @@ BFT-SMaRt code comes with several demonstration examples. [This page](https://gi
 
 **2. How many replicas do I need to keep my service working?**
 
-The BFT-SMaRt protocol works with the assumption that the system is comprised by at least `3f-1` replicas, where `f` is the number of replicas that can be faulty. Replicas that do not fail are said to be _correct_. Considering that, for `f = 1`, only three correct replicas (out of a total of 4) are required for the protocol to make progress. If `f = 2`, 5 correct replicas are needed and so on. Moreover, having only the correct replicas executing, the system will not tolerate any more faults.
+The BFT-SMaRt protocol works with the assumption that the system is comprised by at least `3f+1` replicas, where `f` is the number of replicas that can be faulty. Replicas that do not fail are said to be _correct_. Considering that, for `f = 1`, only three correct replicas (out of a total of 4) are required for the protocol to make progress. If `f = 2`, 5 correct replicas are needed and so on. Moreover, having only the correct replicas executing, the system will not tolerate any more faults.
 
 **3. How can I extend BFT-SMaRt to replicate the business logic for my application?**
 
