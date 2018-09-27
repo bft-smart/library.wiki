@@ -414,49 +414,38 @@ The implmentation of this two methods are similares. Starts by parsing the reque
 	}
 ```
 
-
 ### State management
 
-State management is needed to support recovery of replicas. `DefaultRecoverable` provides developers with a basic state management strategy, by periodically performing a checkpoint. This checkpoint is done by taking a snapshot of the application state and storing the following requests into a log. Furthermore, `DefaultRecoverable` also sends the snapshot and correspondent log to replicas that request the state.
+State management is needed to support recovery of replicas. DefaultSingleRecoverable provides developers with a basic state management strategy, by periodically performing a checkpoint. This checkpoint is done by taking a snapshot of the application state and storing the following requests into a log. Furthermore, DefaultSingleRecoverable also sends the snapshot and correspondent log to replicas that request the state.
 
-It is the onus of the developer to define how the state is encoded (when taking a periodic snapshot) and decoded (when installing a snapshot on the recovered replica). This must be implemented, respectively, in the abstract methods `getSnapshot` and `installSnapshot`. Whereas `getSnapshot` is invoked periodically, `installSnapshot` might be invoked when (1) replicas that are to late to process requests jump to a more up-to-date state, or (2) replicas that were once failed/crashed re-start their execution from scratch.
+It is the onus of the developer to define how the state is encoded (when taking a periodic snapshot) and decoded (when installing a snapshot on the recovered replica). This must be implemented, respectively, in the abstract methods getSnapshot and installSnapshot. Whereas getSnapshot is invoked periodically, installSnapshot might be invoked when (1) replicas that are to late to process requests jump to a more up-to-date state, or (2) replicas that were once failed/crashed re-start their execution from scratch.
 
-Below there are simple implementations of these methods, using a methodology similar to the one used to send and receive client requests. 
+Below there are simple implementations of these methods, using a methodology similar to the one used to send and receive client requests.
 
-	@Override
-	public void installSnapshot(byte[] state) {
-		ByteArrayInputStream bis = new ByteArrayInputStream(state);
-		try {
-			ObjectInput in = new ObjectInputStream(bis);
-			table = (Map<String, String>)in.readObject();
-			in.close();
-			bis.close();
-		} catch (ClassNotFoundException e) {
-			System.out.print("Coudn't find Map: " + e.getMessage());
-			e.printStackTrace();
-		} catch (IOException e) {
-			System.out.print("Exception installing the application state: " + e.getMessage());
-			e.printStackTrace();
-		}
-	}
-
+```
 	@Override
 	public byte[] getSnapshot() {
-		try {
-			ByteArrayOutputStream bos = new ByteArrayOutputStream();
-			ObjectOutputStream out = new ObjectOutputStream(bos);
-			out.writeObject(table);
-			out.flush();
-			out.close();
-			bos.close();
-			return bos.toByteArray();
+		try (ByteArrayOutputStream byteOut = new ByteArrayOutputStream();
+				ObjectOutput objOut = new ObjectOutputStream(byteOut)) {
+			objOut.writeObject(replicaMap);
+			return byteOut.toByteArray();
 		} catch (IOException e) {
-			System.out.println("Exception when trying to take a + " +
-					"snapshot of the application state" + e.getMessage());
-			e.printStackTrace();
-			return new byte[0];
+			logger.log(Level.SEVERE, "Error while taking snapshot", e);
+		}
+		return new byte[0];
+	}
+
+	@SuppressWarnings("unchecked")
+	@Override
+	public void installSnapshot(byte[] state) {
+		try (ByteArrayInputStream byteIn = new ByteArrayInputStream(state);
+				ObjectInput objIn = new ObjectInputStream(byteIn)) {
+			replicaMap = (Map<K, V>)objIn.readObject();
+		} catch (IOException | ClassNotFoundException e) {
+			logger.log(Level.SEVERE, "Error while installing snapshot", e);
 		}
 	}
+```
 
 ### Test
 
