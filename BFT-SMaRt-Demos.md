@@ -60,4 +60,17 @@ The only parameter is the client id which must be unique.
 
 ## Yahoo! Cloud Serving Benchmark
 
-You can run a Yahoo! Cloud Serving Benchmark (YCSB) with BFT-SMaRt by executing the scripts './runscripts/startReplicaYCSB.sh' and './runscripts/ycsbClient.sh'.
+This demo executes the Yahoo! Cloud Serving Benchmark (YCSB) with BFT-SMaRt. For this demo we provide specific scripts for clients and servers.
+
+#### Start the servers (4 replicas, to tolerate 1 fault)
+
+    ./runscripts/startReplicaYCSB.sh 0
+    ./runscripts/startReplicaYCSB.sh 1
+    ./runscripts/startReplicaYCSB.sh 2
+    ./runscripts/startReplicaYCSB.sh 3
+
+#### YCSB Client
+
+The command line to start the client is:
+
+    ./runscripts/ycsbClient.sh
