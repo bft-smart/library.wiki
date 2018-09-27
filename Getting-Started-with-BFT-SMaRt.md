@@ -53,7 +53,7 @@ public enum MapRequestType {
 
 ### Client code
 
-Now we start by creating the client implementation of the Map interface.
+We start by creating the client implementation of the Map interface:
 
 ```
 package bftsmart.demo.map;
@@ -77,9 +77,9 @@ import bftsmart.tom.ServiceProxy;
 public class MapClient<K, V> implements Map<K, V> {
 ```
 
-The interface java.util.Map defines several methods to be implemented. The objective of this example is to show how to extend BFT-SMaRt to do your own application, thats why, we will only implement the methods put(K, V), get(Object), remove(Object), size() and keySet().
+The interface `java.util.Map` defines several methods to be implemented. Since the goal of this example is to show how to extend BFT-SMaRt to do your own application, we will only implement the methods put(K, V), get(Object), remove(Object), size() and keySet().
 
-The TreeMap we are creating will be implemented as a BFT-SMARt client that interact with replicas through the class bftsmart.tom.ServiceProxy, which can interact with the replicas in a transparent way. We will also create a constructor to pass the client ID as a parameter, so the requests performed by this client will be uniquely identified.
+The map is implemented as a BFT-SMaRt client that interact with replicas through the class `bftsmart.tom.ServiceProxy`, which can interact with the replicas in a transparent way. We will also define a constructor to pass the client ID as a parameter, so the requests submitted by this client can be uniquely identified:
 
 ```
 	ServiceProxy serviceProxy;
@@ -89,7 +89,7 @@ The TreeMap we are creating will be implemented as a BFT-SMARt client that inter
 	}
 ```
 
-To implment the put method, we use ByteArrayOutputStream and ObjectOutputStream to encode client's <key, value> pair into a byte array, since the ServiceProxy.invokeOrdered method takes a byte array as paramenter. We are using the invokeOrdered method because put is a write operation, hence it is necessary to guarantee that all replicas see the same sequence of operations.
+To implement the `put` method, we first use `ByteArrayOutputStream` and `ObjectOutputStream` to encode <key, value> pairs into a byte array. Since this is a write operation, we use the `ServiceProxy.invokeOrdered` method to guarantee that all replicas observe and process the same sequence of operations.
 
 ```
 	@Override
@@ -119,7 +119,7 @@ To implment the put method, we use ByteArrayOutputStream and ObjectOutputStream 
 	}
 ```
 
-The get method is similar to the put method. The difference is that get invokes theServiceProxy.invokeUnordered method to read values. The invokeUnordered method will not trigger the BFT-SMaRt's protocol to order the requests since it is a read-only operation, which does not change the state of the application.
+The `get` method invokes `ServiceProxy.invokeUnordered`. This operation does not need to be ordered since it is a read-only operation, i.e., it does not modify the application's state.
 
 ```
 	@Override
@@ -148,7 +148,7 @@ The get method is similar to the put method. The difference is that get invokes 
 	}
 ```
 
-The remove method will look similar to the put method, since removing a key is also a write operation.
+The `remove` method is similar to the `put` method, since removing a key is also a write operation.
 
 ```
 	@Override
@@ -177,7 +177,7 @@ The remove method will look similar to the put method, since removing a key is a
 	}
 ```
 
-The size and keyset methods are almost the same as get, with the difference that they do not pass any parameter.
+The `size` and `keyset` methods are similar to get, with the difference being that they do not require any parameter.
 
 ```
 	@Override
@@ -228,7 +228,7 @@ The size and keyset methods are almost the same as get, with the difference that
 	}
 ```
 
-Given that in this example we do not aim to support all methods provided by the Map interface, we need to implement the remaining methods using the following code:
+As already mentioned, we do not aim to support all methods provided by the Map interface, so we need to implement the remaining methods using the following code:
 
 ```
 throw new UnsupportedOperationException("Not supported yet.");
