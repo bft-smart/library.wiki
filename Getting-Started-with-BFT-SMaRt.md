@@ -33,134 +33,206 @@ By now you should be able to start replicas and run demo examples included in BF
 
 Below, we describe how to use BFT-SMaRt to build your own application. We will take as an example a implementation of the `java.util.Map` interface. In this example, multiple clients will be able to perform operations in a `TreeMap`, whose data will be replicated among several replicas.
 
+### Preliminaries
+
+The implementation uses generic types to allow key-value pairs to be of any type (in this example, key-value pairs are Strings).
+
+Firstly, all operations supported by the application are specified in the following enum, shared by both clients and servers:
+
+```
+package bftsmart.demo.map;
+
+public enum MapRequestType {
+	PUT, 
+	GET, 
+	SIZE, 
+	REMOVE, 
+	KEYSET;
+}
+```
+
 ### Client code
 
-Lets start by creating the client implementation of the Map interface:
+Now we start by creating the client implementation of the Map interface.
 
-    package foo.gettingstarted.client;
-    
-    // This is the class which sends requests to replicas
-    import bftsmart.tom.ServiceProxy;
+```
+package bftsmart.demo.map;
 
-    // Classes that need to be declared to implement this
-    // replicated Map
-    import foo.gettingstarted.RequestType;
-    import java.io.ByteArrayInputStream;
-    import java.io.ByteArrayOutputStream;
-    import java.io.DataInputStream;
-    import java.io.DataOutputStream;
-    import java.io.IOException;
-    import java.util.Collection;
-    import java.util.Map;
-    import java.util.Set;
+// Classes that need to be declared to implment this replicate Map
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.ObjectInput;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutput;
+import java.io.ObjectOutputStream;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
-    public class MapClient implements Map<String, String> {
-    ...
+//This is the class that provides connection to replicated system
+import bftsmart.tom.ServiceProxy;
 
-The interface `java.util.Map` defines several methods to be implemented. The objective  of this example is to show how to extend BFT-SMaRt to do your own application, so, we will only implement the methods `put(String, String)`, `get(Object)`, `remove(Object)` and `size()`.
+public class MapClient<K, V> implements Map<K, V> {
+```
 
-The `TreeMap` we are creating will be implemented as a BFT-SMARt client that interact with replicas through the class `bftsmart.tom.ServiceProxy`, which can interact with the replicas in a transparent way. We will also create a constructor to pass the client ID as a parameter, so the requests performed by this client will be uniquely identified.
+The interface java.util.Map defines several methods to be implemented. The objective of this example is to show how to extend BFT-SMaRt to do your own application, thats why, we will only implement the methods put(K, V), get(Object), remove(Object), size() and keySet().
 
-    ServiceProxy clientProxy = null;
-    
-    public MapClient(int clientId) {
-    	clientProxy = new ServiceProxy(clientId);
-    }
+The TreeMap we are creating will be implemented as a BFT-SMARt client that interact with replicas through the class bftsmart.tom.ServiceProxy, which can interact with the replicas in a transparent way. We will also create a constructor to pass the client ID as a parameter, so the requests performed by this client will be uniquely identified.
 
-To make the code clearer we will create a class to indicate the request type.
-
-     package foo.gettingstarted;
-     
-     public class RequestType {
-         public static final int PUT = 1;
-         public static final int GET = 2;
-         public static final int REMOVE = 3;
-         public static final int SIZE = 4;
-    }
-
-We will now implement the `put` method. We use `ByteArrayOutputStream` and `DataOutputStream` to encode client's key/value pairs into a byte array, since the `ServiceProxy.invokeOrdered` method takes a byte array as parameter. We are using the `invokeOrdered` method because `put` is a write operation, hence it is necessary to guarantee that all replicas see the same sequence of operations.
-
-        @Override
-	public String put(String key, String value) {
-		ByteArrayOutputStream out = new ByteArrayOutputStream();
-		DataOutputStream dos = new DataOutputStream(out);
-		try {
-			dos.writeInt(RequestType.PUT);
-			dos.writeUTF(key);
-			dos.writeUTF(value);
-			byte[] reply = clientProxy.invokeOrdered(out.toByteArray());
-			if(reply != null) {
-				String previousValue = new String(reply);
-				return previousValue;
-			}
-			return null;
-		} catch(IOException ioe) {
-			System.out.println("Exception putting value into hashmap: " + ioe.getMessage());
-			return null;
-		}
+```
+	ServiceProxy serviceProxy;
+		
+	public MapClient(int clientId) {
+		serviceProxy = new ServiceProxy(clientId);
 	}
+```
 
-The `get` method is similar to the `put` method. The difference is that `get` invokes the`ServiceProxy.invokeUnordered` method to read values. The `invokeUnordered` method will not trigger the BFT-SMaRt's protocol to order the requests since it is a read-only operation, which does not change the state of the application.
+To implment the put method, we use ByteArrayOutputStream and ObjectOutputStream to encode client's <key, value> pair into a byte array, since the ServiceProxy.invokeOrdered method takes a byte array as paramenter. We are using the invokeOrdered method because put is a write operation, hence it is necessary to guarantee that all replicas see the same sequence of operations.
 
+```
 	@Override
-	public String get(Object key) {
-		try {
-			ByteArrayOutputStream out = new ByteArrayOutputStream();
-			DataOutputStream dos = new DataOutputStream(out);
-			dos.writeInt(RequestType.GET);
-			dos.writeUTF(String.valueOf(key));
-			byte[] reply = clientProxy.invokeUnordered(out.toByteArray());
-			String value = new String(reply);
-			return value;
-		} catch(IOException ioe) {
-			System.out.println("Exception getting value from the hashmap: " + ioe.getMessage());
-			return null;
-		}
-	}
-
-The `remove` method will look similar to the `put` method, since removing a key is also a write operation.
-
-	@Override
-	public String remove(Object key) {
-		ByteArrayOutputStream out = new ByteArrayOutputStream();
-		DataOutputStream dos = new DataOutputStream(out);
-		try {
-			dos.writeInt(RequestType.REMOVE);
-			dos.writeUTF(String.valueOf(key));
-			byte[] reply = clientProxy.invokeOrdered(out.toByteArray());
-			if(reply != null) {
-				String removedValue = new String(reply);
-				return removedValue;
+	public V put(K key, V value) {
+		try (ByteArrayOutputStream byteOut = new ByteArrayOutputStream();
+				ObjectOutput objOut = new ObjectOutputStream(byteOut);) {
+			
+			objOut.writeObject(MapRequestType.PUT);
+			objOut.writeObject(key);
+			objOut.writeObject(value);
+			
+			objOut.flush();
+			byteOut.flush();
+			
+			byte[] reply = serviceProxy.invokeOrdered(byteOut.toByteArray());
+			if (reply.length == 0)
+				return null;
+			try (ByteArrayInputStream byteIn = new ByteArrayInputStream(reply);
+					ObjectInput objIn = new ObjectInputStream(byteIn)) {
+				return (V)objIn.readObject();
 			}
-			return null;
-		} catch(IOException ioe) {
-			System.out.println("Exception removing value from the hashmap: " + ioe.getMessage());
-			return null;
+				
+		} catch (IOException | ClassNotFoundException e) {
+			System.out.println("Exception putting value into map: " + e.getMessage());
 		}
+		return null;
 	}
+```
 
-The `size` method is almost the same as `get`, with the difference that it does not pass any parameter.
+The get method is similar to the put method. The difference is that get invokes theServiceProxy.invokeUnordered method to read values. The invokeUnordered method will not trigger the BFT-SMaRt's protocol to order the requests since it is a read-only operation, which does not change the state of the application.
 
+```
+	@Override
+	public V get(Object key) {
+		try (ByteArrayOutputStream byteOut = new ByteArrayOutputStream();
+				ObjectOutput objOut = new ObjectOutputStream(byteOut);) {
+			
+			objOut.writeObject(MapRequestType.GET);
+			objOut.writeObject(key);
+			
+			objOut.flush();
+			byteOut.flush();
+			
+			byte[] reply = serviceProxy.invokeUnordered(byteOut.toByteArray());
+			if (reply.length == 0)
+				return null;
+			try (ByteArrayInputStream byteIn = new ByteArrayInputStream(reply);
+					ObjectInput objIn = new ObjectInputStream(byteIn)) {
+				return (V)objIn.readObject();
+			}
+				
+		} catch (IOException | ClassNotFoundException e) {
+			System.out.println("Exception getting value from map: " + e.getMessage());
+		}
+		return null;
+	}
+```
+
+The remove method will look similar to the put method, since removing a key is also a write operation.
+
+```
+	@Override
+	public V remove(Object key) {
+		try (ByteArrayOutputStream byteOut = new ByteArrayOutputStream();
+				ObjectOutput objOut = new ObjectOutputStream(byteOut);) {
+			
+			objOut.writeObject(MapRequestType.REMOVE);
+			objOut.writeObject(key);
+			
+			objOut.flush();
+			byteOut.flush();
+			
+			byte[] reply = serviceProxy.invokeOrdered(byteOut.toByteArray());
+			if (reply.length == 0)
+				return null;
+			try (ByteArrayInputStream byteIn = new ByteArrayInputStream(reply);
+					ObjectInput objIn = new ObjectInputStream(byteIn)) {
+				return (V)objIn.readObject();
+			}
+				
+		} catch (IOException | ClassNotFoundException e) {
+			System.out.println("Exception removing value from map: " + e.getMessage());
+		}
+		return null;
+	}
+```
+
+The size and keyset methods are almost the same as get, with the difference that they do not pass any parameter.
+
+```
 	@Override
 	public int size() {
-		try {
-			ByteArrayOutputStream out = new ByteArrayOutputStream();
-			DataOutputStream dos = new DataOutputStream(out);
-			dos.writeInt(RequestType.SIZE);
-			byte[] reply = clientProxy.invokeUnordered(out.toByteArray());
-			ByteArrayInputStream in = new ByteArrayInputStream(reply);
-			DataInputStream dis = new DataInputStream(in);
-			int size = dis.readInt();
-			return size;
-		} catch(IOException ioe) {
-			System.out.println("Exception getting the size the hashmap: " + ioe.getMessage());
-			return -1;
+		try (ByteArrayOutputStream byteOut = new ByteArrayOutputStream();
+				ObjectOutput objOut = new ObjectOutputStream(byteOut);) {
+			objOut.writeObject(MapRequestType.SIZE);
+			objOut.flush();
+			byteOut.flush();
+			
+			byte[] reply = serviceProxy.invokeUnordered(byteOut.toByteArray());
+			try (ByteArrayInputStream byteIn = new ByteArrayInputStream(reply);
+					ObjectInput objIn = new ObjectInputStream(byteIn)) {
+				return objIn.readInt();
+			}
+				
+		} catch (IOException e) {
+			System.out.println("Exception reading size of map: " + e.getMessage());
 		}
+		return -1;
 	}
+
+	@Override
+	public Set<K> keySet() {
+		try (ByteArrayOutputStream byteOut = new ByteArrayOutputStream();
+				ObjectOutput objOut = new ObjectOutputStream(byteOut);) {
+			
+			objOut.writeObject(MapRequestType.KEYSET);
+			
+			objOut.flush();
+			byteOut.flush();
+			
+			byte[] reply = serviceProxy.invokeUnordered(byteOut.toByteArray());
+			try (ByteArrayInputStream byteIn = new ByteArrayInputStream(reply);
+					ObjectInput objIn = new ObjectInputStream(byteIn)) {
+				int size = objIn.readInt();
+				Set<K> result = new HashSet<>();
+				while (size-- > 0) {
+					result.add((K)objIn.readObject());
+				}
+				return result;
+			}
+				
+		} catch (IOException | ClassNotFoundException e) {
+			System.out.println("Exception getting keyset from map: " + e.getMessage());
+		}
+		return null;
+	}
+```
 
 Given that in this example we do not aim to support all methods provided by the Map interface, we need to implement the remaining methods using the following code:
 
-    throw new UnsupportedOperationException("Not supported yet.");
+```
+throw new UnsupportedOperationException("Not supported yet.");
+```
 
 ### Replica code
 
