@@ -227,7 +227,7 @@ The `Recoverable` interface defines methods to manage the application's state. I
 
 In our example, we extend the class `DefaultSingleRecoverable`, which provides a basic state management strategy. It extends the `SingleExecutable` interface, that receives one request at a time from BFT-SMaRt.
 
-### Request processing
+#### Request processing
 
 ```
 package bftsmart.demo.map;
@@ -377,7 +377,7 @@ The implementation of these two methods are similar. Each one start by identifyi
 	}
 ```
 
-### State management
+#### State management
 
 State management is needed to support recovery of replicas. `DefaultSingleRecoverable` provides developers with a basic state management strategy that uses periodic checkpoints. These checkpoints are created by taking a snapshot of the application state and storing the following requests into a log.Once that log reaches a predetermined height, a new snapshot is taken and the log discarded. When a replica asks for a state transfer, `DefaultSingleRecoverable` sends the latest snapshot and correspondent log to that replica.
 
@@ -410,7 +410,7 @@ Below there are simple implementations of these methods, using a methodology sim
 	}
 ```
 
-### Test
+### Testing
 
 To test this replicated Map implementation, you can use the following console application to perform operations in the classes we described.
 
@@ -491,6 +491,6 @@ public class MapInteractiveClient {
 
 ### Running the test
 
-To start servers and client use the instructions described [here](BFT-SMaRt-Demos).
+To execute the test, start by launching each server from the one with the lowest ID to the one with the highest. After all servers are ready, you can launch the console client.
 
 The complete source code is in folder src/bftsmart/demo/map/
