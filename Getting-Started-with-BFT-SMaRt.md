@@ -1,4 +1,4 @@
-BFT-SMaRt provides a middleware to replicate request from multiple clients to multiple servers. This page has the instructions to download and install BFT-SMaRt.
+In this page we describe how to create a simple Map application using BFT-SMaRt. The complete code for the application described here can be found in the `src/bftsmart/demo/map/` directory of the BFT-SMaRt distribution folder.
 
 ### Download
 
@@ -492,5 +492,3 @@ public class MapInteractiveClient {
 ### Running the test
 
 To execute the test, start by launching each server from the one with the lowest ID to the one with the highest. After all servers are ready, you can launch the console client.
-
-The complete source code is in folder src/bftsmart/demo/map/
