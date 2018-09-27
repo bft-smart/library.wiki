@@ -11,14 +11,14 @@ Before running the protocol, the configuration file config/hosts.config must be 
     2 127.0.0.1 12000
     3 127.0.0.1 13000
 
-There is a script created to setup the packages and required libraries. This script is "runsmart.bat" in Windows and "runsmart.sh" script em UNIX-like systems (Linux, MacOS, etc.). These scripts can easily be adapted to run other demos or use BFT-SMaRt in other operating systems. It is important to run the scripts from the BFT-SMaRt root folder, as it is considered the base do find the libraries.
+You can execute all demos using the `runscripts/smartrun.sh` script. It is important to run the script from the BFT-SMaRt main folder, as it is considered the base do find the libraries.
 
 The client_id parameter accepted in BFT-SMaRt clients is used as an unique identifier of the client. It is essential for the protocol to order the messages consistently across the replicas. If the protocol is using client signatures, a key with the clients and servers keys must be provided in the config/keys. For testing purposes, several keys are delivered with the source code.
 The parameter system.communication.useSignatures in system.config defines if signatures will be considered or not.
 
 ## CounterServer
 
-!CounterServer is an application where clients submits messages to replica, messages are ordered and the throughput is displayed to the user. It has no real application but is useful to verify the system functioning and performance.
+CounterServer is an application where clients submits messages to replica, messages are ordered and the throughput is displayed to the user. It has no real application but is useful to verify the system functioning and performance.
 
 #### Start the servers (4 replicas, to tolerate 1 fault)
 
@@ -35,38 +35,28 @@ if `<increment>` equals 0 the request will be read-only. Default `<number of ope
 
     runscripts/smartrun.sh bftsmart.demo.counter.CounterClient <client_id> <increment> [<number of operations>]
 
-## Random
-
-This demo consists of random generation of arguments and an operator that is applied to them. It can be executed similarly to the Counter demo, but using the 'RandomServer' and 'RandomClient' classes located in the package 'bftsmart.demo.random'.
-
 ## BFTMap
 
-BFTMap is a table of tables simulating a database.
-It creates a !HashMap in the server and the replicas maintain the state of the table with the operations executed by the clients.
+This application is a fault tolerant implementation of interface Map of java.util. It creates a TreeMap in the server with key and value of type String. Only operations that are supported are PUT, GET, SIZE, REMOVE and KEYSET.
 
-#### Start the servers (4 replicas, to tolerate 1 fault)
+The command lines to start the servers is:
 
-    runscripts/smartrun.sh bftsmart.demo.bftmap.BFTMapServer 0
-    runscripts/smartrun.sh bftsmart.demo.bftmap.BFTMapServer 1
-    runscripts/smartrun.sh bftsmart.demo.bftmap.BFTMapServer 2
-    runscripts/smartrun.sh bftsmart.demo.bftmap.BFTMapServer 3
+    runscripts/smartrun.sh bftsmart.demo.map.MapServer 0
+    runscripts/smartrun.sh bftsmart.demo.map.MapServer 1
+    runscripts/smartrun.sh bftsmart.demo.map.MapServer 2
+    runscripts/smartrun.sh bftsmart.demo.map.MapServer 3
 
 The only parameter is the replica id that must be assigned sequentially starting on 0.
 
-#### Start a client
+#### Map Client
 
-    runscripts/smartrun.sh bftsmart.demo.bftmap.BFTMapClient <client_id>
-
-This client will send repeated keys to the server until the process is killed.
-It is useful when several different clients are created, so it is possible to verify the ordering and concurrent execution of the messages.
-
-Another client for the BFTMap demo is BFTMapInteractiveClient. That client works accepting inputs from the user to create tables and insert values in the server.
+The client side implementation of this application provides a console interface to interact with the servers. This allows users to submit operations and their respective parameters.
 
 The command line to start the client is:
 
-    runscripts/smartrun.sh bftsmart.demo.bftmap.BFTMapInteractiveClient <client_id>
+    runscripts/smartrun.sh bftsmart.demo.map.MapInteractiveClient <client_id>
 
-After start the client, instructions will be displayed on how to input values.
+The only parameter is the client id which must be unique.
 
 ## Yahoo! Cloud Serving Benchmark
 
