@@ -58,22 +58,6 @@ We start by creating the client implementation of the Map interface:
 ```
 package bftsmart.demo.map;
 
-// Classes that need to be declared to implment this replicate Map
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.ObjectInput;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutput;
-import java.io.ObjectOutputStream;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-
-//This is the class that provides connection to replicated system
-import bftsmart.tom.ServiceProxy;
-
 public class MapClient<K, V> implements Map<K, V> {
 ```
 
@@ -236,8 +220,6 @@ throw new UnsupportedOperationException("Not supported yet.");
 
 ### Replica code
 
-To implement the application on replicas, an object must be instantiated to deliver client requests to that application.
-
 BFT-SMaRt requires the replicas to implement the `Executable` and 
 `Recoverable` interfaces. The `Executable` interface defines methods to process ordered and unordered requests. The application must implement it's business logic within these methods.
 
@@ -249,25 +231,6 @@ In our example, we extend the class `DefaultSingleRecoverable`, which provides a
 
 ```
 package bftsmart.demo.map;
-
-// Classes that need to be declared to implement this replicated Map
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.ObjectInput;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutput;
-import java.io.ObjectOutputStream;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeMap;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-// These are the classes which receive requests from clients
-import bftsmart.tom.MessageContext;
-import bftsmart.tom.ServiceReplica;
-import bftsmart.tom.server.defaultservices.DefaultSingleRecoverable;
 
 public class MapServer<K, V> extends DefaultSingleRecoverable {
 
@@ -289,10 +252,10 @@ public class MapServer<K, V> extends DefaultSingleRecoverable {
 	}
 ```
 
-The Map<K, V> table is the actual object in which the data will be stored in the server. The ServiceReplica object is responsible for delivering requests and return replies. We also need to implement the main method, since MapServer is also responsible for launching the processes associated with the application and the BFT-SMaRt replication protocol and it is here that is defined that key and value are of type String.
+`replicaMap` is the actual object in which the data will be stored in the server. The `ServiceReplica` object is responsible for delivering requests and return replies. We also need to implement the `main` method, since `MapServer` is also responsible for launching the processes associated with the application and the BFT-SMaRt replication protocol. 
 
-Because BFT-SMaRt provides execution of ordered and unordered requestes, we need to implement abstract methods appExecuteOrdered and appExecuteUnordered. Operations that are of type writes (put, remove) and reads (get, size, keyset) are implemented in appExecuteOrdered, but only read operations are implemented in appExecuteUnordered.
-The implmentation of this two methods are similares. Starts by parsing the request type to identify the operation. After that, it reads the respective arguments (if exist), applies the operation into the TreeMap and returns the result that will be delivered to the client that issued the request.
+Because BFT-SMaRt provides execution of ordered and unordered requests, we need to implement the abstract methods `appExecuteOrdered` and `appExecuteUnordered`. Operations that are of type writes (put, remove) and reads (get, size, keyset) are implemented in `appExecuteOrdered`. Read operations are implemented both in `appExecuteOrdered` and `appExecuteUnordered`.
+The implementation of these two methods are similar. Each one start by identifying the operation type, followed by reading the respective arguments (if any). The operations are then applied to `replicaMap` and the result is returned by the method, to eventually be delivered to the client that issued the operation.
 
 ```
 	@Override
@@ -416,9 +379,9 @@ The implmentation of this two methods are similares. Starts by parsing the reque
 
 ### State management
 
-State management is needed to support recovery of replicas. DefaultSingleRecoverable provides developers with a basic state management strategy, by periodically performing a checkpoint. This checkpoint is done by taking a snapshot of the application state and storing the following requests into a log. Furthermore, DefaultSingleRecoverable also sends the snapshot and correspondent log to replicas that request the state.
+State management is needed to support recovery of replicas. `DefaultSingleRecoverable` provides developers with a basic state management strategy that uses periodic checkpoints. These checkpoints are created by taking a snapshot of the application state and storing the following requests into a log.Once that log reaches a predetermined height, a new snapshot is taken and the log discarded. When a replica asks for a state transfer, `DefaultSingleRecoverable` sends the latest snapshot and correspondent log to that replica.
 
-It is the onus of the developer to define how the state is encoded (when taking a periodic snapshot) and decoded (when installing a snapshot on the recovered replica). This must be implemented, respectively, in the abstract methods getSnapshot and installSnapshot. Whereas getSnapshot is invoked periodically, installSnapshot might be invoked when (1) replicas that are to late to process requests jump to a more up-to-date state, or (2) replicas that were once failed/crashed re-start their execution from scratch.
+It is the onus of the developer to define how the state is encoded (when taking a periodic snapshot) and decoded (when installing a snapshot on the recovered replica). This must be implemented, respectively, in the abstract methods `getSnapshot` and `installSnapshot`. Whereas `getSnapshot` is invoked periodically, `installSnapshot` might be invoked when (1) replicas that are to late to process requests jump to a more up-to-date state, or (2) replicas that were once failed/crashed re-start their execution from scratch.
 
 Below there are simple implementations of these methods, using a methodology similar to the one used to send and receive client requests.
 
@@ -449,7 +412,7 @@ Below there are simple implementations of these methods, using a methodology sim
 
 ### Test
 
-To test this replicated Map implementation, you can use a console application to perform operations in the classes we described.
+To test this replicated Map implementation, you can use the following console application to perform operations in the classes we described.
 
 ```
 package bftsmart.demo.map;
@@ -527,8 +490,7 @@ public class MapInteractiveClient {
 ```
 
 ### Running the test
-To execute this test first start the replicas and after they are running start the MapInteractiveClient. To start servers and client use the instructions apresented in "BFT SMaRt Demos" page in section of Map demo.
 
-### Code
+To start servers and client use the instructions described [here](BFT-SMaRt-Demos).
 
 The complete source code is in folder src/bftsmart/demo/map/
