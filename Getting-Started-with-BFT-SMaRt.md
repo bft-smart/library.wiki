@@ -449,90 +449,86 @@ Below there are simple implementations of these methods, using a methodology sim
 
 ### Test
 
-To test this replicated Map implementation, you can use a small console application to perform operations in the classes we described. This example is similar to the demo found in `bftsmart.demo.bftmap.BFTMapInteractiveClient`.
+To test this replicated Map implementation, you can use a console application to perform operations in the classes we described.
 
-    package foo.gettingstarted.client;
-    
-    import java.io.Console;
-    import java.util.Scanner;
-    
-    public class ConsoleClient {
-    
-    	public static void main(String[] args) {
-    		if(args.length < 1) {
-    			System.out.println("Usage: ConsoleClient <client id>");
-    		}
-    
-    		HashMapClient client = new HashMapClient(Integer.parseInt(args[0]));
-    		Console console = System.console();
-    
-    		Scanner sc = new Scanner(System.in);
-    
-    		while(true) {
-    			System.out.println("Select an option:");
-    			System.out.println("1. ADD A KEY AND VALUE TO THE MAP");
-    			System.out.println("2. READ A VALUE FROM THE MAP");
-    			System.out.println("3. REMOVE AND ENTRY FROM THE MAP");
-    			System.out.println("4. GET THE SIZE OF THE MAP");
-    
-    			int cmd = sc.nextInt();
-    
-    			switch(cmd) {
-    			case 1:
-    				System.out.println("Putting value in the map");
-    				String key = console.readLine("Enter the key:");
-    				String value = console.readLine("Enter the value:");
-    				String result =  client.put(key, value);
-    				System.out.println("Previous value: " + result);
-    				break;
-    			case 2:
-    				System.out.println("Reading value from the map");
-    				key = console.readLine("Enter the key:");
-    				result =  client.get(key);
-    				System.out.println("Value read: " + result);
-    				break;
-    			case 3:
-    				System.out.println("Removing value in the map");
-    				key = console.readLine("Enter the key:");
-    				result =  client.remove(key);
-    				System.out.println("Value removed: " + result);
-    				break;
-    			case 4:
-    				System.out.println("Getting the map size");
-    				int size = client.size();
-    				System.out.println("Map size: " + size);
-    				break;
-    			}
-    		}
-    	}
-    }
+```
+package bftsmart.demo.map;
+
+import java.io.Console;
+import java.util.Set;
+
+public class MapInteractiveClient {
+	
+	public static void main(String[] args) {
+		if(args.length < 1) {
+			System.out.println("Usage: demo.map.MapInteractiveClient <client id>");
+		}
+		
+		int clientId = Integer.parseInt(args[0]);
+		MapClient<String, String> map = new MapClient<>(clientId);
+		Console console = System.console();
+		
+		boolean exit = false;
+		String key, value, result;
+		while(!exit) {
+			System.out.println("Select an option:");
+			System.out.println("0 - Terminate this client");
+			System.out.println("1 - Insert value into the map");
+			System.out.println("2 - Retrieve value from the map");
+			System.out.println("3 - Removes value from the map");
+			System.out.println("4 - Retrieve the size of the map");
+			System.out.println("5 - List all keys available in the table");
+			
+			int cmd = Integer.parseInt(console.readLine("Option:"));
+			
+			switch (cmd) {
+				case 0:
+					map.close();
+					exit = true;
+					break;
+				case 1:
+					System.out.println("Putting value in the map");
+					key = console.readLine("Enter the key:");
+					value = console.readLine("Enter the value:");
+					result =  map.put(key, value);
+					System.out.println("Previous value: " + result);
+					break;
+				case 2:
+					System.out.println("Reading value from the map");
+					key = console.readLine("Enter the key:");
+					result =  map.get(key);
+					System.out.println("Value read: " + result);
+					break;
+				case 3:
+					System.out.println("Removing value in the map");
+					key = console.readLine("Enter the key:");
+					result =  map.remove(key);
+					System.out.println("Value removed: " + result);
+					break;
+				case 4:
+					System.out.println("Getting the map size");
+					int size = map.size();
+					System.out.println("Map size: " + size);
+					break;
+				case 5:
+					System.out.println("Getting all keys");
+					Set<String> keys = map.keySet();
+					System.out.println("Total number of keys found: " + keys.size());
+					for (String k : keys)
+						System.out.println("---> " + k);
+					break;
+				default:
+					break;
+			}
+		}
+	}
+
+}
+```
 
 ### Running the test
+To execute this test first start the replicas and after they are running start the MapInteractiveClient. To start servers and client use the instructions apresented in "BFT SMaRt Demos" page in section of Map demo.
 
-To execute this test it is necessary to reference all the libraries and binaries to the java classpath.
+### Code
 
-Lets assume ./foo to be the directory were the test is executed. It is necessary to have in this directory the BFT-SMaRt binary (which we assume it is placed in ./foo/bin/BFT-SMaRt.jar), configuration files (./foo/config), the libraries (./foo/lib) and the custom application code we developed (which we assume it is already compiled into a jar file and placed in ./foo/dist/foo.jar).
-
-The ./foo/lib/ directory must contain all libraries from BFT-SMaRt' zip file. The same must be ensured for ./foo/config/, that must contain the configuration files included in the zip file, as well as the modifications to hosts.config that we described in the beginning of this tutorial.
-
-If you are running the test in multiple hosts, please remember to do this process in all replicas and also to set hosts.config up to reflect the correct IPs for the replicas.
-
-Assuming that the current directory is ./foo/, the command to start the replicas is:
-
-<code language="sh">
-$ java -cp bin/BFT-SMaRt.jar:lib/*:dist/foo.jar foo.gettingstarted.server.TreeMapServer <replica id>
-</code>
-
-It is necessary to instantiate 3f+1 or more replicas to perform this test. The parameter 'f' represents the number of faults we wish to tolerate. TAssuming that the protocol will tolerate one faulty replica, it is necessary to launch four replicas, so you need to repeat the command above with replicas ID from 0 to 3. Replicas must be launched in that order.
-
-To run the console client, the command line is:
-
-<code language="sh">
-$ java -cp bin/BFT-SMaRt.jar:lib/*:dist/foo.jar foo.gettingstarted.client.ConsoleClient 1001
-</code>
-
-After that the text interface will be displayed and it will be possible to test the implemented TreeMap operations.
-
-#### Code
-
-The complete source code for this example can be found [here](http://bft-smart.github.io/library/foo.zip), and 'foo.jar' can be downloaded [here](http://bft-smart.github.io/library/foo.jar).
+The complete source code is in folder src/bftsmart/demo/map/
