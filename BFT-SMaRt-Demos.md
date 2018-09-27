@@ -39,7 +39,7 @@ if `<increment>` equals 0 the request will be read-only. Default `<number of ope
 
 This application is a fault tolerant implementation of interface Map of java.util. It creates a TreeMap in the server with key and value of type String. Only operations that are supported are PUT, GET, SIZE, REMOVE and KEYSET.
 
-The command lines to start the servers is:
+#### Start the servers (4 replicas, to tolerate 1 fault)
 
     runscripts/smartrun.sh bftsmart.demo.map.MapServer 0
     runscripts/smartrun.sh bftsmart.demo.map.MapServer 1
