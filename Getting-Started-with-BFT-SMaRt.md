@@ -243,140 +243,177 @@ BFT-SMaRt requires the replicas to implement the `Executable` and
 
 The `Recoverable` interface defines methods to manage the application's state. It is used to store the state during system execution and fetch it back if a replica fails or is added into the system on-the-fly.
 
-In our example, we extend the class `DefaultRecoverable`, which provides a basic state management strategy. It extends the `BatchExecutable` interface, that receives entire batches of requests from BFT-SMaRt.
+In our example, we extend the class `DefaultSingleRecoverable`, which provides a basic state management strategy. It extends the `SingleExecutable` interface, that receives one request at a time from BFT-SMaRt.
 
 ### Request processing
 
-    package foo.gettingstarted.server;
+```
+package bftsmart.demo.map;
 
-    // These are the classes which receive requests from clients
-    import bftsmart.tom.MessageContext;
-    import bftsmart.tom.ServiceReplica;
-    import bftsmart.tom.server.defaultservices.DefaultRecoverable;
-    import foo.gettingstarted.RequestType;
-    
-    // Classes that need to be declared to implement this
-    // replicated Map
-    import java.io.ByteArrayInputStream;
-    import java.io.ByteArrayOutputStream;
-    import java.io.DataInputStream;
-    import java.io.DataOutputStream;
-    import java.io.IOException;
-    import java.io.ObjectInput;
-    import java.io.ObjectInputStream;
-    import java.io.ObjectOutputStream;
-    import java.util.TreeMap;
-    import java.util.Map;
-    
-    public class TreeMapServer extends DefaultRecoverable {
-    
-        Map<String, String> table;
-    
-        public TreeMapServer(int id) {
-            table = new TreeMap<>();
-            new ServiceReplica(id, this, this);
-        }
-    
-        public static void main(String[] args) {
-            if (args.length < 1) {
-                System.out.println("Usage: HashMapServer <server id>");
-                System.exit(0);
-            }
-    
-            new TreeMapServer(Integer.parseInt(args[0]));
-        }
+// Classes that need to be declared to implement this replicated Map
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.ObjectInput;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutput;
+import java.io.ObjectOutputStream;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-The `Map<String, String> table` is the actual object in which the data will be stored in the server. The `ServiceReplica` object is responsible for delivering requests and return replies. We also need to implement the `main` method, since TreeMapServer is also responsible for launching the processes associated with the application and the BFT-SMaRt replication protocol.
+// These are the classes which receive requests from clients
+import bftsmart.tom.MessageContext;
+import bftsmart.tom.ServiceReplica;
+import bftsmart.tom.server.defaultservices.DefaultSingleRecoverable;
 
-Because `DefaultRecoverable` delivers a batch of commands, we need to implement the abstract method `appExecuteBatch`, that delivers an array of commands that need to be execute in a deterministic order and also produce deterministic replies. We can enforce a deterministic order of processing as follows:
+public class MapServer<K, V> extends DefaultSingleRecoverable {
 
-        @Override
-        public byte[][] appExecuteBatch(byte[][] command, MessageContext[] mcs) {
-    
-            byte[][] replies = new byte[command.length][];
-            for (int i = 0; i < command.length; i++) {
-                replies[i] = executeSingle(command[i], mcs[i]);
-            }
-    
-            return replies;
-        }
+	private Map<K, V> replicaMap;
+	private Logger logger;
 
-All requests delivered within a batch are ordered request. Unordered requests are never included in batches. 
+	public MapServer(int id) {
+		replicaMap = new TreeMap<>();
+		logger = Logger.getLogger(MapServer.class.getName());
+		new ServiceReplica(id, this, this);
+	}
 
-Lets start by implementing the `executeSingle` method used in the above snippet, which processes those ordered requests. As we explained earlier, these requests represent either `put` or `remove` operation. Therefore, we implement half of the application's business logic in this method.
+	public static void main(String[] args) {
+		if (args.length < 1) {
+			System.out.println("Usage: demo.map.MapServer <server id>");
+			System.exit(-1);
+		}
+		new MapServer<String, String>(Integer.parseInt(args[0]));
+	}
+```
 
-The implementation of `executeSingle` parses the request to identify it's operation type (`put` or `remove`). After that, it reads the respective arguments, applies the operations into the TreeMap and returns the result that will be delivered to the client that issued the request.
+The Map<K, V> table is the actual object in which the data will be stored in the server. The ServiceReplica object is responsible for delivering requests and return replies. We also need to implement the main method, since MapServer is also responsible for launching the processes associated with the application and the BFT-SMaRt replication protocol and it is here that is defined that key and value are of type String.
 
-        private byte[] executeSingle(byte[] command, MessageContext msgCtx) {
-            ByteArrayInputStream in = new ByteArrayInputStream(command);
-            DataInputStream dis = new DataInputStream(in);
-            int reqType;
-            try {
-                reqType = dis.readInt();
-                if (reqType == RequestType.PUT) {
-                    String key = dis.readUTF();
-                    String value = dis.readUTF();
-                    String oldValue = table.put(key, value);
-                    byte[] resultBytes = null;
-                    if (oldValue != null) {
-                        resultBytes = oldValue.getBytes();
-                    }
-                    return resultBytes;
-                } else if (reqType == RequestType.REMOVE) {
-                    String key = dis.readUTF();
-                    String removedValue = table.remove(key);
-                    byte[] resultBytes = null;
-                    if (removedValue != null) {
-                        resultBytes = removedValue.getBytes();
-                    }
-                    return resultBytes;
-                } else {
-                    System.out.println("Unknown request type: " + reqType);
-                    return null;
-                }
-            } catch (IOException e) {
-                System.out.println("Exception reading data in the replica: " + e.getMessage());
-                e.printStackTrace();
-                return null;
-            }
-        }
+Because BFT-SMaRt provides execution of ordered and unordered requestes, we need to implement abstract methods appExecuteOrdered and appExecuteUnordered. Operations that are of type writes (put, remove) and reads (get, size, keyset) are implemented in appExecuteOrdered, but only read operations are implemented in appExecuteUnordered.
+The implmentation of this two methods are similares. Starts by parsing the request type to identify the operation. After that, it reads the respective arguments (if exist), applies the operation into the TreeMap and returns the result that will be delivered to the client that issued the request.
 
-To process unordered requests, it is necessary to implement the abstract method `appExecuteUnordered`. As explained earlier, these unordered operations are `get` and `size`.
+```
+	@Override
+	public byte[] appExecuteOrdered(byte[] command, MessageContext msgCtx) {
+		byte[] reply = null;
+		K key = null;
+		V value = null;
+		boolean hasReply = false;
+		try (ByteArrayInputStream byteIn = new ByteArrayInputStream(command);
+				ObjectInput objIn = new ObjectInputStream(byteIn);
+				ByteArrayOutputStream byteOut = new ByteArrayOutputStream();
+				ObjectOutput objOut = new ObjectOutputStream(byteOut);) {
+			MapRequestType reqType = (MapRequestType)objIn.readObject();
+			switch (reqType) {
+				case PUT:
+					key = (K)objIn.readObject();
+					value = (V)objIn.readObject();
 
-        @Override
-        public byte[] appExecuteUnordered(byte[] command, MessageContext msgCtx) {
-            ByteArrayInputStream in = new ByteArrayInputStream(command);
-            DataInputStream dis = new DataInputStream(in);
-            int reqType;
-            try {
-                reqType = dis.readInt();
-                if (reqType == RequestType.GET) {
-                    String key = dis.readUTF();
-                    String readValue = table.get(key);
-                    byte[] resultBytes = null;
-                    if (readValue != null) {
-                        resultBytes = readValue.getBytes();
-                    }
-                    return resultBytes;
-                } else if (reqType == RequestType.SIZE) {
-                    int size = table.size();
-    
-                    ByteArrayOutputStream out = new ByteArrayOutputStream();
-                    DataOutputStream dos = new DataOutputStream(out);
-                    dos.writeInt(size);
-                    byte[] sizeInBytes = out.toByteArray();
-    
-                    return sizeInBytes;
-                } else {
-                    System.out.println("Unknown request type: " + reqType);
-                    return null;
-                }
-            } catch (IOException e) {
-                System.out.println("Exception reading data in the replica: " + e.getMessage());
-                e.printStackTrace();
-                return null;
-            }
-        }
+					V oldValue = replicaMap.put(key, value);
+					if (oldValue != null) {
+						objOut.writeObject(oldValue);
+						hasReply = true;
+					}
+					break;
+				case GET:
+					key = (K)objIn.readObject();
+					value = replicaMap.get(key);
+					if (value != null) {
+						objOut.writeObject(value);
+						hasReply = true;
+					}
+					break;
+				case REMOVE:
+					key = (K)objIn.readObject();
+					value = replicaMap.remove(key);
+					if (value != null) {
+						objOut.writeObject(value);
+						hasReply = true;
+					}
+					break;
+				case SIZE:
+					int size = replicaMap.size();
+					objOut.writeInt(size);
+					hasReply = true;
+					break;
+				case KEYSET:
+					keySet(objOut);
+					hasReply = true;
+					break;
+			}
+			if (hasReply) {
+				objOut.flush();
+				byteOut.flush();
+				reply = byteOut.toByteArray();
+			} else {
+				reply = new byte[0];
+			}
+
+		} catch (IOException | ClassNotFoundException e) {
+			logger.log(Level.SEVERE, "Ocurred during map operation execution", e);
+		}
+		return reply;
+	}
+
+	@SuppressWarnings("unchecked")
+	@Override
+	public byte[] appExecuteUnordered(byte[] command, MessageContext msgCtx) {
+		byte[] reply = null;
+		K key = null;
+		V value = null;
+		boolean hasReply = false;
+
+		try (ByteArrayInputStream byteIn = new ByteArrayInputStream(command);
+				ObjectInput objIn = new ObjectInputStream(byteIn);
+				ByteArrayOutputStream byteOut = new ByteArrayOutputStream();
+				ObjectOutput objOut = new ObjectOutputStream(byteOut);) {
+			MapRequestType reqType = (MapRequestType)objIn.readObject();
+			switch (reqType) {
+				case GET:
+					key = (K)objIn.readObject();
+					value = replicaMap.get(key);
+					if (value != null) {
+						objOut.writeObject(value);
+						hasReply = true;
+					}
+					break;
+				case SIZE:
+					int size = replicaMap.size();
+					objOut.writeInt(size);
+					hasReply = true;
+					break;
+				case KEYSET:
+					keySet(objOut);
+					hasReply = true;
+					break;
+				default:
+					logger.log(Level.WARNING, "in appExecuteUnordered only read operations are supported");
+			}
+			if (hasReply) {
+				objOut.flush();
+				byteOut.flush();
+				reply = byteOut.toByteArray();
+			} else {
+				reply = new byte[0];
+			}
+		} catch (IOException | ClassNotFoundException e) {
+			logger.log(Level.SEVERE, "Ocurred during map operation execution", e);
+		}
+
+		return reply;
+	}
+
+	private void keySet(ObjectOutput out) throws IOException, ClassNotFoundException {
+		Set<K> keySet = replicaMap.keySet();
+		int size = replicaMap.size();
+		out.writeInt(size);
+		for (K key : keySet)
+			out.writeObject(key);
+	}
+```
+
 
 ### State management
 
