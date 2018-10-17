@@ -12,7 +12,7 @@ In this file there are several options to configure the replication protocol, nu
 
 |Parameter and Description|Values|Default value|
 | ------------------------------|:------:|:-----:|
-| `system.communicatin.useSenderThread`<br/><br/> Specify if the communication system should use a thread to send data | true or false | true |
+| `system.communicatin.useSenderThread`<br/><br/> Specify if the communication system should use a thread to send data | boolean | true |
 | `system.servers.num`<br/><br/> Number of servers in the system | integer | 4 |
 | `system.servers.f`<br/><br/> Maximum number of faulty replicas supported | integer | 1 |
 | `system.totalordermulticast.timeout`<br/><br/> Time that a replica waits for the propose of a request. If the request is not proposed by the leader within the interval defined, the replica invokes the leader change protocol | integer (milliseconds) | 10000 |
@@ -23,8 +23,8 @@ In this file there are several options to configure the replication protocol, nu
 | `system.communication.outQueueSize`<br/><br/> Number of messages taht can be stored in the send queue of each replica | integer | 100000 |
 | `system.communication.useSignatures`<br/><br/> Used to define if clients should use signatures for MAC vectors | 0 or 1 | 0 |
 | `system.communication.useMACs`<br/><br/> Used for communication between the replicas. It defines if replicas should use authentication channels among them | 0 or 1 | 0 |
-| `system.communication.defaultkeys` <br/><br/> Forces all processes to use the same public/private keys pair and secret key. This is useful when deploying experiments and benchmarks, because it enables the programmer to avoid generating keys for all principals involved in the system. However, **it must not be used in a real system**. | true or false | true |
-| `system.totalordermulticast.state_transfer`<br/><br/> Activate the state transfer protocol | true or false | true |
+| `system.communication.defaultkeys` <br/><br/> Forces all processes to use the same public/private keys pair and secret key. This is useful when deploying experiments and benchmarks, because it enables the programmer to avoid generating keys for all principals involved in the system. However, **it must not be used in a real system**. | boolean | true |
+| `system.totalordermulticast.state_transfer`<br/><br/> Activate the state transfer protocol | boolean | true |
 | `system.totalordermulticast.checkpoint_period`<br/><br/> Period at which the replica asks the state from the application and clear the log. Used to record a checkpoint and bound the size of the log. This number is the count of consensuns messages processed | integer | 50 |
 | `system.totalordermulticast.revival_highMark`<br/><br/> Maximum ahead-of-time message not discarded when the replica is still on EID 0 (after which the state transfer is triggered). In practice this is used for a replica to verify if it crashed and was revived | integer | 10 |
 | `system.initial.view`<br/><br/> Replicas IDs for the initial view, separated by comma. The number of replicas in this parameter should be equal to the one specified in `system.servers.num` | integer | 0,1,2,3 |
