@@ -13,6 +13,7 @@ Projects that used BFT-SMaRt as a component of the work developed:
  * [TRONE](http://trone.di.fc.ul.pt/)
  * [CloudFit](http://cloudfit.di.fc.ul.pt/)
  * [ReD](http://red.lsd.di.uminho.pt/)
+ * [IBM Faculty Award 2016](http://lasige.di.fc.ul.pt/node/3064)
 
 ### Papers
 
