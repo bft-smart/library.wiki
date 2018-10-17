@@ -1,4 +1,4 @@
-Papers and Projects that use BFT-SMaRt.
+Projects and publications that use BFT-SMaRt.
 
 ### Projects
 
@@ -14,7 +14,7 @@ Projects that used BFT-SMaRt as a component of the work developed:
  * [ReD](http://red.lsd.di.uminho.pt/)
  * [IBM Faculty Award 2016](http://lasige.di.fc.ul.pt/node/3064)
 
-### Papers
+### Publications
 
 **Papers describing different aspects of BFT-SMaRt:**
 
