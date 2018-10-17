@@ -29,6 +29,31 @@ Projects that used BFT-SMaRt as a component of the work developed:
 
 **Non-complete list of papers that use BFT-SMaRt or parts of its code base:**
 
+ * João Sousa, Alysson Bessani, Marko Vukolic. [ABbyzantine Fault-Tolerant Ordering Service for the Hyperledger Fabric Blockchain Platform](http://www.di.fc.ul.pt/~bessani/publications/dsn18-hlfsmart.pdf), 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN), 2018.
+
+ * C. Y. da Silva Costa, E. A. Pelinson Alchieri, [Diversity on State Machine Replication](https://ieeexplore.ieee.org/abstract/document/8432273), IEEE 32nd International Conference on Advanced Information Networking and Applications (AINA), Krakow, 2018.
+
+ * N. Rakotondravony and H. P. Reiser, [Visualizing BFT SMR Distributed Systems - Example of BFT-SMaRt](https://ieeexplore.ieee.org/abstract/document/8416240), 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks Workshops (DSN-W), Luxembourg City, 2018.
+
+ * André Nogueira, Miguel Garcia, Alysson Bessani, Nuno Neves. [On the Challenges of Building a BFT SCADA](http://www.di.fc.ul.pt/~bessani/publications/dsn18-bftscada.pdf), 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN), 2018
+
+ * Cheng Li, Nuno Preguiça, Rodrigo Rodrigues. [Fine-grained consistency for geo-replicated systems](https://www.usenix.org/system/files/conference/atc18/atc18-li_cheng.pdf), Proceedings of the 2018 USENIX Annual Technical Conference.
+
+ * R. Neiheiser, D. Presser, L. Rech, M. Bravo, L. Rodrigues and M. Correia, [Fireplug: Flexible and robust N-version geo-replication of graph databases](https://ieeexplore.ieee.org/document/8343095), 2018 International Conference on Information Networking (ICOIN), 2018.
+
+ * P. Coelho, T. C. Junior, A. Bessani, F. Dotti and F. Pedone, [Byzantine Fault-Tolerant Atomic Multicast](http://www.inf.usi.ch/pedone/Paper/2018/2018DSN.pdf), 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN), Luxembourg City, 2018.
+
+ * N. O. Ahmed and B. Bhargava. [From Byzantine Fault-Tolerance to Fault-Avoidance: An Architectural Transformation to Attack and Failure Resiliency](https://ieeexplore.ieee.org/document/8314753), in IEEE Transactions on Cloud Computing, 2018.
+
+ * Yu, Jiangshan, David Kozhaya, Jérémie Decouchant and Paulo Veríssimo. [RepuCoin: Your Reputation is Your Power](https://www.semanticscholar.org/paper/RepuCoin%3A-Your-Reputation-is-Your-Power-Yu-Kozhaya/0aa84734b9919ead300fa456b3234843412af319). IACR Cryptology ePrint Archive, 2018.
+
+ * Carlos Carvalho, Daniel Porto, Luís Rodrigues, Manuel Bravo, and Alysson Bessani. [Dynamic adaptation of byzantine consensus protocols](http://www.di.fc.ul.pt/~bessani/publications/sac18dads-dynbft.pdf). In Proceedings of the 33rd Annual ACM Symposium on Applied Computing (SAC '18). ACM, New York, NY, USA, 2018.
+
+
+ * Christian Berger, Hans P. Reiser. [WebBFT: Byzantine Fault Tolerance for Resilient Interactive Web Applications](), Distributed Applications and Interoperable Systems, 2018.
+
+ * Adrian R Chavez, [Parametrization and Effectiveness of Moving Target Defense Security Protections within Industrial Control Systems](https://escholarship.org/uc/item/6ww1c3bw#author), PhD dissertation, Department of Computer Science, University of California, Davis, 2017.
+
  * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Hugo Cunha, Rodrigo da Rosa Righi, Douglas D.J. de Macedo. [A cyber-resilient architecture for critical security services](http://www.sciencedirect.com/science/article/pii/S1084804516000539). Journal of Network and Computer Applications, volume 63, issue C, pages 173–189. Elsevier B.V. March 2016.
 
  * Johannes Behl, Tobias Distler, Rüdiger Kapitza. [Consensus-Oriented Parallelization: How to Earn Your First Million](https://www4.cs.fau.de/Publications/2015/behl_15_mw.pdf). Middleware'15: Proceedings of the 16th Annual Middleware Conference. Vancouver, Canada. December 2015.
