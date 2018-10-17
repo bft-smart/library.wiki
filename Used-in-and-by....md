@@ -5,8 +5,8 @@ Papers and Projects that use BFT-SMaRt.
 Projects that used BFT-SMaRt as a component of the work developed:
 
  * [Depspace](https://github.com/bft-smart/depspace)
- * [SEGrid] (http://www.segrid.eu)
- * [SUPERCLOUD] (http://supercloud-project.eu)
+ * [SEGrid](http://www.segrid.eu)
+ * [SUPERCLOUD](http://supercloud-project.eu)
  * [TClouds](http://tclouds-project.eu)
  * [MASSIF](http://massif-project.eu/)
  * [SecFuNet](http://www.secfunet.eu/)
