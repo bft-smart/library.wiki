@@ -49,10 +49,17 @@ Projects that used BFT-SMaRt as a component of the work developed:
 
  * Carlos Carvalho, Daniel Porto, Luís Rodrigues, Manuel Bravo, and Alysson Bessani. [Dynamic adaptation of byzantine consensus protocols](http://www.di.fc.ul.pt/~bessani/publications/sac18dads-dynbft.pdf). In Proceedings of the 33rd Annual ACM Symposium on Applied Computing (SAC '18). ACM, New York, NY, USA, 2018.
 
+* M. Garcia, N. Neves and A. Bessani, [SieveQ: A Layered BFT Protection System for Critical Services](http://www.di.fc.ul.pt/~nuno/PAPERS/TDSC16.pdf), in IEEE Transactions on Dependable and Secure Computing, vol. 15, no. 3, pp. 511-525, 2018.
 
  * Christian Berger, Hans P. Reiser. [WebBFT: Byzantine Fault Tolerance for Resilient Interactive Web Applications](), Distributed Applications and Interoperable Systems, 2018.
 
  * Adrian R Chavez, [Parametrization and Effectiveness of Moving Target Defense Security Protections within Industrial Control Systems](https://escholarship.org/uc/item/6ww1c3bw#author), PhD dissertation, Department of Computer Science, University of California, Davis, 2017.
+
+* F. Botelho, T. A. Ribeiro, P. Ferreira, F. M. V. Ramos, A. Bessani. [Design and Implementation of a Consistent Data Store for a Distributed SDN Control Plane](http://www.di.fc.ul.pt/~bessani/publications/edcc16-sdncontroller.pdf), 2016 12th European Dependable Computing Conference (EDCC), Gothenburg, 2016.
+
+* Mike Hearn. [Corda: A Distributed Ledger](https://docs.corda.net/releases/release-M10.1/_static/corda-technical-whitepaper.pdf), White Paper, 2016.
+
+* Frederico Miguel Reis Sabino, [ByTAM: a Byzantine Fault Tolerant Adaptation Manager](http://www.gsd.inesc-id.pt/~ler/reports/fredericosabinomsc.pdf), MSc Thesis at U. Lisboa, IST, Sep. 2016.
 
  * Diego Kreutz, Oleksandr Malichevskyy, Eduardo Feitosa, Hugo Cunha, Rodrigo da Rosa Righi, Douglas D.J. de Macedo. [A cyber-resilient architecture for critical security services](http://www.sciencedirect.com/science/article/pii/S1084804516000539). Journal of Network and Computer Applications, volume 63, issue C, pages 173–189. Elsevier B.V. March 2016.
 
