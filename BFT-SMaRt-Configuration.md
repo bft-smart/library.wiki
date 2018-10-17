@@ -20,7 +20,15 @@ In this file there are several options to configure the replication protocol, nu
 | `system.communication.useSignatures`<br/><br/> Used to define if clients should use signatures for MAC vectors | 0 or 1 | 0 |
 | `system.communication.useMACs`<br/><br/> Used for communication between the replicas. It defines if replicas should use authentication channels among them | 0 or 1 | 0 |
 | `system.communication.defaultkeys` <br/><br/> Forces all processes to use the same public/private keys pair and secret key. This is useful when deploying experiments and benchmarks, because it enables the programmer to avoid generating keys for all principals involved in the system. However, **it must not be used in a real system**. | boolean | true |
-| `system.communication.bindaddress` <br/><br/> IP address this replica should bind to. If this parameter does not have a valid ip address, the replica will fetch the host address on its own. If config/hosts.config specifies the loopback address for the host machine, this parameter is overridden by that | string | auto |
+| `system.communication.bindaddress` <br/><br/> IP address this replica should bind to. If this parameter does not have a valid ip address, the replica will fetch the host address on its own. If config/hosts.config specifies the loopback address for the host machine, this parameter is overridden by that. | string | auto |
+| `system.communication.hashAlgorithm` <br/><br/> Algorithm used to compute hashes. | string | SHA-512 |
+| `system.communication.hmacAlgorithm` <br/><br/> HMAC algorithm used to authenticate messages between processes. | string | HmacSHA512 |
+| `system.communication.secretKeyAlgorithm` <br/><br/> Algorithm to generate secret keys used to generate MACs. | string | PBKDF2WithHmacSHA1 |
+| `system.communication.signatureAlgorithm` <br/><br/> Signature algorithm used to verify clients requests and to perform the authenticated Diffie-Hellman exchange during replica start-up. This parameter is overriden in the event that a custom key loader is supplied | string | SHA512withRSA |
+| `system.communication.hmacAlgorithmProvider` <br/><br/> HMAC algorithm provider. | string | SunJCE |
+| `system.communication.secretKeyAlgorithmProvider` <br/><br/> Secret keys algorithm provider. | string | SunJCE |
+| `system.communication.signatureAlgorithmProvider` <br/><br/> Signature algorithm provider. | string | SunRsaSign |
+| `system.communication.hashAlgorithmProvider` <br/><br/> Hash algorithm provider. | string | SUN |
 | `system.totalordermulticast.timeout`<br/><br/> Time that a replica waits for the propose of a request. If the request is not proposed by the leader within the interval defined, the replica invokes the leader change protocol | integer (milliseconds) | 10000 |
 | `system.totalordermulticast.highMark`<br/><br/> Maximum ahead-of-time message not discarded. When a replica is delayed it stores the consensus in an out-of-context queue.\n If the number of consensus to be processed is above the value defined in this parameter, the replicas discard the messages and invoke the state transfer protocol | integer | 10000 |
 | `system.totalordermulticast.maxtachsize`<br/><br/> Maximun number of messages to be included in a single propose message | integer | 400 |
