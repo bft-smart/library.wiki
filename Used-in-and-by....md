@@ -54,6 +54,8 @@ Projects that used BFT-SMaRt as a component of the work developed:
 
  * Christian Berger, Hans P. Reiser. [WebBFT: Byzantine Fault Tolerance for Resilient Interactive Web Applications](), Distributed Applications and Interoperable Systems, 2018.
 
+ * E. Alchieri, F. Dotti, O. M. Mendizabal, F. Pedone, [Reconfiguring Parallel State Machine Replication](http://www.inf.usi.ch/faculty/pedone/Paper/2017/2017SRDS.pdf), 2017 IEEE 36th Symposium on Reliable Distributed Systems (SRDS), Hong Kong, 2017.
+
  * Adrian R Chavez, [Parametrization and Effectiveness of Moving Target Defense Security Protections within Industrial Control Systems](https://escholarship.org/uc/item/6ww1c3bw#author), PhD dissertation, Department of Computer Science, University of California, Davis, 2017.
 
 * F. Botelho, T. A. Ribeiro, P. Ferreira, F. M. V. Ramos, A. Bessani. [Design and Implementation of a Consistent Data Store for a Distributed SDN Control Plane](http://www.di.fc.ul.pt/~bessani/publications/edcc16-sdncontroller.pdf), 2016 12th European Dependable Computing Conference (EDCC), Gothenburg, 2016.
