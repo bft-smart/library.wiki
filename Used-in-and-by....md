@@ -16,7 +16,7 @@ Projects that used BFT-SMaRt as a component of the work developed:
 
 ### Publications
 
-**Papers describing different aspects of BFT-SMaRt:**
+Papers describing different aspects of BFT-SMaRt:
 
  * Bessani, Alysson Neves, and Eduardo Alchieri. [A Guided Tour on the Theory and Practice of State Machine Replication](http://www.di.fc.ul.pt/~bessani/publications/tutorial-smr.pdf).
 
