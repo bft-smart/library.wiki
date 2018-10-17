@@ -29,7 +29,7 @@ Projects that used BFT-SMaRt as a component of the work developed:
 
 **Non-complete list of papers that use BFT-SMaRt or parts of its code base:**
 
- * João Sousa, Alysson Bessani, Marko Vukolic. [ABbyzantine Fault-Tolerant Ordering Service for the Hyperledger Fabric Blockchain Platform](http://www.di.fc.ul.pt/~bessani/publications/dsn18-hlfsmart.pdf), 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN), 2018.
+ * João Sousa, Alysson Bessani, Marko Vukolic. [A Byzantine Fault-Tolerant Ordering Service for the Hyperledger Fabric Blockchain Platform](http://www.di.fc.ul.pt/~bessani/publications/dsn18-hlfsmart.pdf), 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN), 2018.
 
  * C. Y. da Silva Costa, E. A. Pelinson Alchieri, [Diversity on State Machine Replication](https://ieeexplore.ieee.org/abstract/document/8432273), IEEE 32nd International Conference on Advanced Information Networking and Applications (AINA), Krakow, 2018.
 
