@@ -12,13 +12,13 @@ In this file there are several options to configure the replication protocol, nu
 
 |Parameter and Description|Values|Default value|
 | ------------------------------|:------:|:-----:|
-| `system.communicatin.useSenderThread`<br/><br/> Specify if the communication system should use a thread to send data | boolean | true |
 | `system.servers.num`<br/><br/> Number of servers in the system | integer | 4 |
 | `system.servers.f`<br/><br/> Maximum number of faulty replicas supported | integer | 1 |
 | `system.totalordermulticast.timeout`<br/><br/> Time that a replica waits for the propose of a request. If the request is not proposed by the leader within the interval defined, the replica invokes the leader change protocol | integer (milliseconds) | 10000 |
 | `system.totalordermulticast.highMark`<br/><br/> Maximum ahead-of-time message not discarded. When a replica is delayed it stores the consensus in an out-of-context queue.\n If the number of consensus to be processed is above the value defined in this parameter, the replicas discard the messages and invoke the state transfer protocol | integer | 10000 |
 | `system.totalordermulticast.maxtachsize`<br/><br/> Maximun number of messages to be included in a single propose message | integer | 400 |
 | `system.totalordermulticast.nonces`<br/><br/> Number of nonces (for non-determinism actions) generated | integer | 0 |
+| `system.communication.useSenderThread`<br/><br/> Specify if the communication system should use a thread to send data | boolean | true |
 | `system.communication.inQueueSize`<br/><br/> Number of messages that can be stored in the receive queue of the communication system | integer | 100000 |
 | `system.communication.outQueueSize`<br/><br/> Number of messages taht can be stored in the send queue of each replica | integer | 100000 |
 | `system.communication.useSignatures`<br/><br/> Used to define if clients should use signatures for MAC vectors | 0 or 1 | 0 |
