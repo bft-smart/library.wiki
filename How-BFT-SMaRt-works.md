@@ -12,7 +12,7 @@ The goal of this technique is to make the state at each replica to evolve in a c
 
 The first two requirements can be fulfilled without any special library, but the last one requires the replicas to communicate among themselfs, which demands the execution of a complex *agreement protocol*, in order to guarantee that the commands are executed in the same order across all replicas.
 
-BFT-SMaRt provides this agreement protocol, assuming that the programmer ensures that the application using BFT-SMaRt fulfills the first 2 requirements. The state machine replication protocol implemented by BFT-SMaRt is described in [this paper](http://www.navigators.di.fc.ul.pt/wiki/Publication:Joaosousa2011). The core of such solution makes use of the BFT version of the consensus protocol described in [this paper](http://www.zurich.ibm.com/~cca/papers/pax.pdf).
+BFT-SMaRt provides this agreement protocol, assuming that the programmer ensures that the application using BFT-SMaRt fulfills the first 2 requirements. The state machine replication protocol implemented by BFT-SMaRt is described in [this paper](http://www.navigators.di.fc.ul.pt/wiki/Publication:Joaosousa2011). The core of such solution makes use of the BFT version of the consensus protocol described in [this paper](https://cachin.com/cc/papers/pax.pdf).
 
 ### Byzantine Fault Tolerance (BFT)
 
